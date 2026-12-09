@@ -14,6 +14,7 @@ LOJA2 = "https://xereslucas.gumroad.com/l/gesso-cartonado"
 AMOSTRA2 = "https://xereslucas.gumroad.com/l/amostra-gesso"
 AUTOR = "Lucas Xeres"
 HOJE = date.today().isoformat()
+INDEXNOW = "0834a1f775c8f8b4b809ccb6bfc429e1"  # chave pública do IndexNow (não é segredo: fica no próprio site)
 DOCS = Path(__file__).parent / "docs"
 
 CSS = """
@@ -359,6 +360,7 @@ def main():
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")  # prova de dono do site para o IndexNow (Bing e outros)
     print(f"{len(TODOS) + 1} páginas em {DOCS}")
 
 
