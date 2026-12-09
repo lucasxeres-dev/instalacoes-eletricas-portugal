@@ -259,6 +259,66 @@ ARTIGOS = [
 <div class="caixa erro"><b class="t">Cuidado com a eletrónica</b>Se houver equipamentos eletrónicos ligados, mede-se só entre os condutores ativos <b>ligados entre si</b> e a terra. Aplicar 500 V entre fase e neutro pode estragar o que está ligado.</div>
 <h2>Depois de entrar em serviço</h2>
 <p>As verificações periódicas incluem o isolamento, a eficácia do corte automático, as proteções contra sobreintensidades e o aperto das ligações <span class="ref">621.1</span>. Algumas instalações sem técnico de exploração têm inspeção obrigatória <b>de 5 em 5 anos</b> (DL 96/2017, art. 19.º).</p>"""),
+
+("registo-tecnico-eletricista-portugal-lei-14-2015",
+ "Como trabalhar como eletricista em Portugal: o registo de técnico (Lei 14/2015)",
+ "Quem pode projetar, executar e explorar instalações elétricas, o limite de 41,4 kVA a título individual, o registo obrigatório antes de começar e o que fazer com uma formação tirada no Brasil.",
+ """<h1>Como trabalhar como eletricista em Portugal: o registo de técnico</h1>
+<p class="lead">Em Portugal não basta saber fazer: para assinar uma instalação é preciso estar <b>registado</b>. Quem define quem pode fazer o quê é a Lei 14/2015, e o registo é feito antes de começar a atividade.</p>
+<h2>Os quatro papéis</h2>
+<div class="tab"><table><tr><th>Papel</th><th>Quem pode</th><th>Limites</th></tr>
+<tr><td><b>Técnico responsável pelo projeto</b></td><td>Engenheiro eletrotécnico ou engenheiro técnico de energia e sistemas de potência <span class="ref">art. 19.º</span></td><td>Emite o termo de responsabilidade do projeto.</td></tr>
+<tr><td><b>Técnico responsável pela execução</b></td><td>Engenheiro ou engenheiro técnico; dupla certificação do Sistema Nacional de Qualificações na área; ou quem concluiu as <b>UFCD</b> da área <span class="ref">art. 5.º</span></td><td>A título individual: só baixa tensão até <b>41,4 kVA</b>, com seguro <span class="ref">art. 4.º</span>. Dentro de uma entidade instaladora, sem ser engenheiro: até 30 kV e 250 kVA.</td></tr>
+<tr><td><b>Técnico responsável pela exploração</b></td><td>Engenheiro, engenheiro técnico, dupla certificação de nível 4, ou 12.º ano + UFCD da área <span class="ref">art. 20.º</span></td><td>Sem ser engenheiro: até 30 kV e 250 kVA. Seguro obrigatório de 50 000 €.</td></tr>
+<tr><td><b>Entidade instaladora (EI)</b></td><td>Empresa ou empresário em nome individual com título do IMPIC <span class="ref">art. 4.º</span></td><td>Tem de ter no quadro um técnico responsável pela execução.</td></tr></table></div>
+<h2>Registo antes de começar</h2>
+<p>Os técnicos responsáveis (projeto, execução e exploração) e as entidades instaladoras têm de se registar no <b>SRIESP</b> antes de iniciar a atividade <span class="ref">Lei 14/2015, art. 2.º, n.º 6</span>. Os engenheiros apresentam o documento da Ordem; os outros técnicos apresentam o <b>cartão emitido pela DGEG</b>; as EI apresentam a permissão do IMPIC e o seguro.</p>
+<p>Segundo a DGEG, o pedido de reconhecimento como técnico responsável pode ser feito por email para a divisão da DGEG da sua área de residência, com os documentos das habilitações. A DGEG publica no seu site a lista dos técnicos registados.</p>
+<div class="caixa"><b class="t">E se a formação foi no Brasil?</b>A lei trata do reconhecimento de qualificações de outros países da UE e do EEE <span class="ref">art. 3.º</span>. Para formação de fora da UE, como a brasileira, não há um procedimento próprio: confirme o seu caso diretamente com a DGEG. Para quem não é engenheiro, a via prevista na lei são as <b>UFCD da área das instalações elétricas</b>, dadas por entidades formadoras certificadas <span class="ref">arts. 5.º e 21.º</span>.</div>
+<div class="caixa erro"><b class="t">Erro comum</b>Fazer a instalação e pedir a outra pessoa para "assinar". Quem assina a declaração responde pela obra: o registo existe exatamente para isso.</div>"""),
+
+("disjuntor-curva-b-c-d-diferencial-tipo-ac-a-f-b",
+ "Disjuntor curva B, C ou D e diferencial tipo AC, A, F ou B: qual usar",
+ "A curva diz quando o disjuntor dispara no curto-circuito; o tipo diz que correntes de defeito o diferencial vê. As tabelas, as regras da RTIEBT para habitações e o tipo mínimo nos carregadores de carros elétricos.",
+ """<h1>Disjuntor curva B, C ou D e diferencial tipo AC, A, F ou B</h1>
+<p class="lead">Dois aparelhos, duas perguntas diferentes. O <b>disjuntor</b> protege o cabo contra sobrecargas e curtos-circuitos; a curva diz a partir de quantas vezes a corrente nominal ele dispara na hora. O <b>diferencial</b> protege as pessoas; o tipo diz que formas de corrente de defeito ele consegue detetar.</p>
+<h2>As curvas dos disjuntores</h2>
+<div class="tab"><table><tr><th>Curva</th><th>Disparo magnético</th><th>Uso típico</th></tr>
+<tr><td><b>B</b></td><td>3 a 5 × In</td><td>Iluminação e cargas sem picos de arranque</td></tr>
+<tr><td><b>C</b></td><td>5 a 10 × In</td><td>Uso geral e pequenos motores</td></tr>
+<tr><td><b>D</b></td><td>10 a 20 × In</td><td>Cargas com forte corrente de arranque (transformadores, motores)</td></tr></table></div>
+<h2>Os tipos de diferencial</h2>
+<p>Cada tipo deteta tudo o que o anterior deteta, e mais alguma coisa:</p>
+<div class="tab"><table><tr><th>Tipo</th><th>Deteta</th><th>Onde se usa</th></tr>
+<tr><td><b>AC</b></td><td>Correntes de defeito alternadas sinusoidais</td><td>Cargas convencionais, sem eletrónica</td></tr>
+<tr><td><b>A</b></td><td>As do AC e ainda contínuas pulsantes</td><td>Cargas eletrónicas monofásicas; <b>mínimo</b> nos pontos de carregamento de carros elétricos <span class="ref">RTIEBT 722</span></td></tr>
+<tr><td><b>F</b></td><td>As do A e ainda correntes residuais compostas</td><td>Equipamentos com variador de frequência monofásico</td></tr>
+<tr><td><b>B</b></td><td>As do F e ainda contínuas lisas</td><td>Cargas trifásicas com possível componente contínua (ex.: carregador trifásico de VE)</td></tr></table></div>
+<h2>O que a RTIEBT exige numa habitação</h2>
+<ul><li>Sobrecargas e curtos-circuitos: <b>disjuntores</b>. Fusíveis só em casos específicos, como canalizações que alimentam outros quadros <span class="ref">801.5.5.1</span>.</li>
+<li>Contactos indiretos: <b>sempre diferenciais</b>, qualquer que seja o esquema de terra <span class="ref">801.5.9</span>. Ou o disjuntor de entrada é diferencial, ou todos os circuitos ficam protegidos por diferenciais e o troço até eles é de classe II.</li>
+<li>Proteção contra incêndio: pode ser feita pelos próprios diferenciais, desde que tenham IΔn ≤ <b>500 mA</b> <span class="ref">801.5.4.1</span>.</li>
+<li>Com disjuntor de entrada diferencial, a resistência global de terra tem de ser <b>inferior a 100 Ω</b> <span class="ref">801.5.6.1</span>.</li></ul>
+<div class="caixa erro"><b class="t">Erro comum</b>Pôr um diferencial tipo AC no circuito do carregador do carro elétrico. A RTIEBT 722 pede no mínimo o tipo A, e o tipo B nos casos trifásicos com carga desconhecida.</div>"""),
+
+("cores-fios-terra-esquema-tt-portugal",
+ "Cores dos fios em Portugal e a terra no esquema TT (RA × Ia ≤ 50 V)",
+ "Fase castanha, preta ou cinzenta, neutro azul e terra verde-amarela: o código harmonizado que a RTIEBT segue. E a conta da terra no esquema TT, com o limite de 100 Ω nas habitações.",
+ """<h1>Cores dos fios em Portugal e a terra no esquema TT</h1>
+<p class="lead">Quem chega do Brasil encontra em Portugal um código de cores fixo e uma terra que é quase sempre do tipo TT. Duas regras simples que aparecem em todas as inspeções.</p>
+<h2>As cores dos condutores</h2>
+<div class="tab"><table><tr><th>Condutor</th><th>Cor (código harmonizado HD 308)</th></tr>
+<tr><td>Fase</td><td><b>Castanho, preto ou cinzento</b></td></tr>
+<tr><td>Neutro</td><td><b>Azul (claro)</b></td></tr>
+<tr><td>Proteção (PE, "terra")</td><td><b>Verde-amarelo</b></td></tr></table></div>
+<p>As RTIEBT remetem a identificação do neutro e do condutor de proteção para a norma IEC 60446, hoje integrada na IEC/EN 60445 <span class="ref">RTIEBT 514.3.1</span>. Os condutores PEN isolados são verde-amarelos em todo o comprimento, com marcas azul-claras nas pontas <span class="ref">514.3.2</span>.</p>
+<div class="caixa erro"><b class="t">Proibido</b>Usar o verde-amarelo para outra coisa que não seja proteção. Nem numa terra só funcional ("terra sem ruído") ele pode ser usado.</div>
+<h2>A terra no esquema TT</h2>
+<p>No esquema TT a regra fundamental é <b>RA × Ia ≤ 50 V</b> <span class="ref">RTIEBT 413.1.4.2</span>:</p>
+<ul><li><b>RA</b> é a soma da resistência do elétrodo de terra com a dos condutores de proteção das massas, em ohms;</li>
+<li><b>Ia</b> é a corrente que garante o corte automático; num diferencial, é a corrente diferencial estipulada IΔn.</li></ul>
+<p>No TT a proteção deve ser feita de preferência por diferenciais, e podem usar-se diferenciais do tipo S (seletivos) a montante dos de tipo geral <span class="ref">413.1.4.4</span>.</p>
+<div class="caixa"><b class="t">Exemplo</b>Com um diferencial de 300 mA: RA ≤ 50 / 0,3 ≈ <b>167 Ω</b>. Com 30 mA a fórmula deixaria ir até 1667 Ω. Mas numa habitação com disjuntor de entrada diferencial, a resistência global de terra tem de ser <b>inferior a 100 Ω</b> <span class="ref">801.5.6.1</span>: é este o valor que conta na prática.</div>"""),
 ]
 
 # Artigos de pladur: valores do e-book "Paredes e Tetos em Gesso Cartonado" (09-ebook-pladur),
@@ -331,6 +391,27 @@ ARTIGOS_GESSO = [
 <h2>IVA a 6 % ou 23 %?</h2>
 <p>Em empreitadas de remodelação, reparação ou conservação de casas de habitação, a taxa pode ser de <b>6 %</b> <span class="ref">CIVA, Lista I, verba 2.27</span>. Os materiais só beneficiam dos 6 % se não passarem de <b>20 %</b> do valor global do trabalho; acima disso, os materiais pagam 23 %. Obra nova, comércio e serviços pagam 23 %. Confirme sempre com o seu contabilista.</p>
 <div class="caixa"><b class="t">O que escrever no orçamento</b>O sistema (ex.: "divisória 48/600, 1 × BA13 por face, lã mineral 40 mm"), o acabamento (Q2 ou Q4), o que inclui e o que não inclui (pintura, rodapés, eletricidade), a regra dos vãos, o prazo e a taxa de IVA. Um orçamento claro vende mais do que um preço baixo.</div>"""),
+
+("placa-hidrofuga-h1-h2-h3-tipos-de-placa",
+ "Placa hidrófuga H1, H2 ou H3? Os tipos de placa de pladur (EN 520)",
+ "A placa verde não é toda igual: H1 absorve no máximo 5 % de água, H3 até 25 %. Os tipos A, H, F, D, I e R da EN 520 e qual usar em casas de banho e cozinhas.",
+ """<h1>Placa hidrófuga H1, H2 ou H3? Os tipos de placa de pladur</h1>
+<p class="lead">Na loja todas parecem iguais, mas cada placa de gesso cartonado tem letras impressas que dizem para que serve. As letras vêm da norma europeia <b>EN 520</b>, e a escolha errada numa casa de banho sai cara.</p>
+<h2>As letras da EN 520</h2>
+<div class="tab"><table><tr><th>Letra</th><th>Nome comum</th><th>Onde se usa</th></tr>
+<tr><td><b>A</b></td><td>Standard (a "branca")</td><td>Divisórias, forras, tetos falsos e sancas em zonas secas</td></tr>
+<tr><td><b>H</b> (H1, H2, H3)</td><td>Hidrófuga (normalmente verde)</td><td>Cozinhas e casas de banho; pode levar azulejo</td></tr>
+<tr><td><b>F</b></td><td>Resistente ao fogo (normalmente rosa ou vermelha)</td><td>Onde é preciso resistência ao fogo; tem fibra de vidro</td></tr>
+<tr><td><b>D</b></td><td>Alta dureza / densidade controlada</td><td>Zonas com pancadas: escolas, hospitais, corredores</td></tr>
+<tr><td><b>I</b> e <b>R</b></td><td>Dureza superficial e resistência mecânica melhoradas</td><td>Nas placas "multifunções" (ex.: D, F, H1, I, R)</td></tr></table></div>
+<p>Fonte: <span class="ref">Gyptec pp. 10–12</span>. As cores são só uma ajuda e mudam de marca para marca: confirme sempre a letra impressa na placa.</p>
+<h2>H1, H2 e H3: a hidrófuga não é toda igual</h2>
+<div class="tab"><table><tr><th>Classe</th><th>Absorção total de água</th><th>Absorção superficial</th></tr>
+<tr><td><b>H1</b></td><td>≤ 5 %</td><td>≤ 180 g/m²</td></tr>
+<tr><td><b>H2</b></td><td>≤ 10 %</td><td>≤ 220 g/m²</td></tr>
+<tr><td><b>H3</b></td><td>≤ 25 %</td><td>≤ 300 g/m²</td></tr></table></div>
+<p>Fonte: <span class="ref">Gyptec p. 11</span>, ensaio da EN 520. Para cozinhas e casas de banho, peça <b>H1</b>, a melhor das três.</p>
+<div class="caixa"><b class="t">Não esquecer</b>Em zonas húmidas os montantes ficam a no máximo <b>400 mm</b> entre eixos <span class="ref">Gyptec p. 28</span>, e a placa hidrófuga não dispensa a impermeabilização nas zonas de duche. As regras da parte elétrica da casa de banho (volumes e IP) estão num <a href="casa-de-banho-volumes-ip.html">artigo próprio</a>.</div>"""),
 ]
 
 TODOS = ARTIGOS + ARTIGOS_GESSO
