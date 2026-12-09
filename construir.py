@@ -13,6 +13,8 @@ AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
 LOJA2 = "https://xereslucas.gumroad.com/l/gesso-cartonado"
 AMOSTRA2 = "https://xereslucas.gumroad.com/l/amostra-gesso"
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
+# Oferta de lançamento (código LANCAMENTO na Gumroad: 5 € de desconto, 20 usos, até 31/12/2026). Tirar depois disso.
+OFERTA_FIM = date(2026, 12, 31)
 AUTOR = "Lucas Xeres"
 HOJE = date.today().isoformat()
 INDEXNOW = "0834a1f775c8f8b4b809ccb6bfc429e1"  # chave pública do IndexNow (não é segredo: fica no próprio site)
@@ -45,6 +47,8 @@ td{padding:9px 12px;border-top:1px solid #e3e9f1;vertical-align:top}
 .cta a{display:inline-block;margin:4px 8px 0 0;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none}
 .cta a.g{background:#f2a900;color:#071f38}
 .cta a.s{background:transparent;color:#fff;border:2px solid #9fb8d3}
+.oferta{background:#fff4d6;border:2px solid #f2a900;border-radius:12px;padding:10px 14px;margin:0 0 12px;color:#071f38;font-size:15px}
+.oferta a{color:#0d3b66;font-weight:800}
 .lista a{display:block;background:#fff;padding:16px 18px;border-radius:12px;margin:12px 0;text-decoration:none;color:#1b2330;box-shadow:0 1px 3px rgba(13,59,102,.12)}
 .lista a b{color:#0d3b66;font-size:18px;display:block}
 .aviso{font-size:14px;color:#5a6676;border-top:1px solid #dfe6ee;padding-top:14px;margin-top:30px}
@@ -53,14 +57,21 @@ footer{text-align:center;font-size:14px;color:#5a6676;padding:20px}
 """
 
 
+def oferta(loja):
+    if date.today() > OFERTA_FIM:
+        return ""
+    return (f'<p class="oferta">🎉 <b>Lançamento:</b> 9,90 € em vez de 14,90 € para as primeiras 20 compras, até 31/12. '
+            f'<a href="{loja}/LANCAMENTO">Usar o código LANCAMENTO</a></p>')
+
+
 def cta(gesso=False):
     if gesso:
         return f"""<div class="cta"><img src="img/livro-gesso.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado">
-<div><h3>O guia prático do pladur em Portugal (47 páginas)</h3>
+<div>{oferta(LOJA2)}<h3>O guia prático do pladur em Portugal (47 páginas)</h3>
 <p>Alturas máximas, montagem de divisórias, forras e tetos, zonas húmidas, cargas, cabos segundo a RTIEBT e preços por m² com um orçamento resolvido. Cada valor com a página do manual técnico.</p>
 <a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a></div></div>"""
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
-<div><h3>Todas as regras num só guia (60 páginas)</h3>
+<div>{oferta(LOJA)}<h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
 <a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a>
 <p style="margin:10px 0 0;font-size:15px">🧾 Grátis: <a href="https://xereslucas.gumroad.com/l/checklist-inspecao">checklist da inspeção elétrica</a> (PDF de 2 páginas para levar para a obra).</p></div></div>"""
