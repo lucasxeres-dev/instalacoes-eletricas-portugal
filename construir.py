@@ -19,6 +19,11 @@ AUTOR = "Lucas Xeres"
 HOJE = date.today().isoformat()
 INDEXNOW = "0834a1f775c8f8b4b809ccb6bfc429e1"  # chave pública do IndexNow (não é segredo: fica no próprio site)
 DOCS = Path(__file__).parent / "docs"
+# Contador de visitas GoatCounter (sem cookies): https://guiasdeobra.goatcounter.com
+# Também conta cada clique para a Gumroad como evento "gumroad: <página> -> <produto>".
+CONTADOR = """<script data-goatcounter="https://guiasdeobra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a||a.href.indexOf("gumroad.com")<0||!window.goatcounter||!goatcounter.count)return;
+goatcounter.count({path:"gumroad: "+location.pathname.split("/").pop()+" -> "+a.pathname,title:a.innerText.slice(0,60),event:true});});</script>"""
 
 CSS = """
 *{box-sizing:border-box}
@@ -104,7 +109,7 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 {cta(gesso) if artigo else ''}
 {'<h2>Leia também</h2><div class="lista">' + outros + '</div>' if artigo else ''}
 <p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. {AVISO_GESSO if gesso else AVISO_ELETRICA}</p>
-</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="https://xereslucas.gumroad.com/affiliates">Recomende os guias e ganhe 30 %</a></footer></body></html>"""
+</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="https://xereslucas.gumroad.com/affiliates">Recomende os guias e ganhe 30 %</a></footer>{CONTADOR}</body></html>"""
 
 
 # (slug, título, descrição curta para a lista e para o Google, corpo HTML)
