@@ -320,6 +320,68 @@ ARTIGOS = [
 <li><b>Ia</b> é a corrente que garante o corte automático; num diferencial, é a corrente diferencial estipulada IΔn.</li></ul>
 <p>No TT a proteção deve ser feita de preferência por diferenciais, e podem usar-se diferenciais do tipo S (seletivos) a montante dos de tipo geral <span class="ref">413.1.4.4</span>.</p>
 <div class="caixa"><b class="t">Exemplo</b>Com um diferencial de 300 mA: RA ≤ 50 / 0,3 ≈ <b>167 Ω</b>. Com 30 mA a fórmula deixaria ir até 1667 Ω. Mas numa habitação com disjuntor de entrada diferencial, a resistência global de terra tem de ser <b>inferior a 100 Ω</b> <span class="ref">801.5.6.1</span>: é este o valor que conta na prática.</div>"""),
+
+("protecao-diferencial-habitacao-disjuntor-entrada",
+ "Diferencial na habitação: disjuntor de entrada diferencial ou um diferencial por circuito? (RTIEBT 801.5.9)",
+ "Nas habitações o corte automático é sempre feito por diferenciais. As duas formas de o garantir, o troço em classe II, o TN-S, os 500 mA contra incêndio e quando pôr descarregador de sobretensões.",
+ """<h1>Diferencial na habitação: no disjuntor de entrada ou em cada circuito?</h1>
+<p class="lead">No Brasil o DR ainda aparece "só nas áreas molhadas" em muitas obras. Em Portugal a regra das habitações é clara: qualquer que seja o esquema de terra, o corte automático contra contactos indiretos é feito por <b>dispositivos diferenciais</b> <span class="ref">RTIEBT 801.5.9</span>.</p>
+<h2>As duas formas de cumprir</h2>
+<div class="tab"><table><tr><th>Solução</th><th>O que exige</th></tr>
+<tr><td><b>Disjuntor de entrada com função diferencial</b></td><td>Pode garantir sozinho a proteção contra contactos indiretos de toda a casa.</td></tr>
+<tr><td><b>Disjuntor de entrada sem diferencial</b></td><td>Todos os circuitos (um a um ou em grupos) ficam protegidos por diferenciais, e o troço entre o disjuntor de entrada e os diferenciais tem de ser de <b>classe II</b> de isolamento.</td></tr></table></div>
+<p>Fonte: <span class="ref">RTIEBT 801.5.9</span>. A proteção contra sobrecargas e curtos-circuitos é feita por <b>disjuntores</b>; fusíveis só em canalizações que alimentem outros quadros, um único aparelho de potência elevada ou equipamentos de sinalização e medição <span class="ref">801.5.5.1</span>.</p>
+<div class="caixa erro"><b class="t">Erro comum</b>Montar o diferencial geral no quadro, mas deixar o cabo entre o disjuntor de entrada e esse diferencial com bainha simples, dentro de uma caixa metálica ligada à terra. Se o disjuntor de entrada não for diferencial, esse troço tem de ser de classe II.</div>
+<h2>E a terra?</h2>
+<p>Com disjuntor de entrada diferencial e alimentação pela rede de baixa tensão, a resistência global de terra das massas tem de ser <b>inferior a 100 Ω</b>. Se não for possível, usam-se diferenciais com corrente estipulada adequada ao valor real da terra, contando com as variações ao longo do ano <span class="ref">801.5.6.1</span>.</p>
+<p>Se a habitação estiver em esquema TN, tem de ser <b>TN-S</b>, com proteção por diferenciais, e o neutro liga-se à ligação equipotencial principal a montante dos diferenciais <span class="ref">801.5.2.1</span>.</p>
+<h2>Incêndio: 500 mA chegam</h2>
+<p>A proteção contra os riscos de incêndio pode ser feita pelos mesmos diferenciais da proteção contra contactos indiretos, desde que tenham <b>IΔn ≤ 500 mA</b> <span class="ref">801.5.4.1</span>.</p>
+<h2>Sobretensões: quando a rede é aérea</h2>
+<p>Se a casa é alimentada por uma rede aérea de baixa tensão (condutores nus ou "torçadas"), recomenda-se proteção contra sobretensões de origem atmosférica na origem da instalação <span class="ref">801.5.10</span>.</p>
+<div class="caixa"><b class="t">Para a obra</b>O quadro fica num local de fácil acesso, com os aparelhos acessíveis a partir do chão <span class="ref">801.5.11</span>, e o dispositivo geral de comando e proteção pode servir de corte de emergência se estiver dentro da habitação <span class="ref">801.5.7</span>. Para escolher o tipo de diferencial (AC, A, F ou B) há um <a href="disjuntor-curva-b-c-d-diferencial-tipo-ac-a-f-b.html">artigo próprio</a>.</div>"""),
+
+("paineis-solares-casa-comunicacao-previa-upac",
+ "Painéis solares em casa: isenção, comunicação prévia ou registo? (DL 15/2022, 2026)",
+ "Desde 28/08/2026: até 800 W sem injeção está isento, até 30 kW basta a comunicação prévia, acima disso registo e certificado. Quem pode instalar e o que muda num prédio.",
+ """<h1>Painéis solares em casa: que procedimento se aplica em 2026</h1>
+<p class="lead">As instalações de painéis para consumo próprio chamam-se <b>UPAC</b> (Unidade de Produção para Autoconsumo) e são reguladas pelo Decreto-Lei 15/2022. O diploma foi alterado pelo <b>DL 130/2026</b>, em vigor desde <b>28 de agosto de 2026</b>, e os escalões mudaram.</p>
+<h2>A tabela que interessa</h2>
+<div class="tab"><table><tr><th>Potência instalada da UPAC</th><th>Procedimento</th></tr>
+<tr><td>Até <b>800 W</b>, sem injeção de excedentes na rede</td><td>Isento de controlo prévio</td></tr>
+<tr><td>Até <b>30 kW</b></td><td><b>Comunicação prévia</b></td></tr>
+<tr><td>Mais de 30 kW e até 1 MW</td><td>Registo prévio e certificado de exploração</td></tr>
+<tr><td>Mais de 1 MW</td><td>Licença de produção e licença de exploração</td></tr></table></div>
+<p>Fonte: <span class="ref">DL 15/2022, art. 11.º (redação do DL 130/2026)</span>. As baterias seguem regras próprias: registo e certificado até 1 MW, licença acima disso.</p>
+<div class="caixa erro"><b class="t">Cuidado com a informação antiga</b>Na versão de 2022 o limite da isenção era <b>700 W</b> e a comunicação prévia ia de 700 W a 30 kW. Muitas páginas e cursos ainda mostram estes valores.</div>
+<h2>Quem pode instalar</h2>
+<p>Acima de <b>800 W</b>, a UPAC tem de ser executada por uma <b>entidade instaladora</b> ou por um <b>técnico responsável pela execução</b> (Lei 14/2015 e DL 96/2017). Quem instala também tem de garantir que a UPAC ficou isenta, comunicada, registada ou licenciada, conforme o caso.</p>
+<h2>Num prédio</h2>
+<p>Se os painéis vão para uma parte comum (por exemplo, a cobertura), a administração do condomínio ou o proprietário podem opor-se nos <b>20 dias</b> seguintes à receção da comunicação prévia, nos casos previstos no diploma.</p>
+<h2>E as regras técnicas?</h2>
+<p>As RTIEBT de 2006 não têm uma secção própria para fotovoltaico. Na prática aplicam-se as regras gerais das RTIEBT, a norma de instalações fotovoltaicas <b>HD 60364-7-712</b> e as exigências do operador de rede. Documentação, ensaios e inspeção de sistemas ligados à rede: série <b>EN 62446</b>.</p>
+<p>Os kits de varanda que ligam a uma tomada têm um <a href="kit-solar-varanda-800w.html">artigo próprio</a>.</p>"""),
+
+("estabelecimentos-recebendo-publico-categorias-erp",
+ "Estabelecimentos que recebem público: as 5 categorias da RTIEBT pela lotação (801.2)",
+ "Loja, restaurante, escola ou ginásio: a categoria do ERP sai da lotação, de N ≤ 50 (5.ª) a mais de 1000 pessoas (1.ª). A regra dos circuitos separados e o que a categoria decide no DL 96/2017.",
+ """<h1>Estabelecimentos que recebem público: as categorias da RTIEBT</h1>
+<p class="lead">Quem faz a instalação de uma loja, de um café ou de uma escola entra na secção <b>801.2</b> das RTIEBT: os estabelecimentos recebendo público (ERP). O primeiro passo é saber a categoria, e a categoria sai da <b>lotação</b>.</p>
+<h2>As 5 categorias</h2>
+<div class="tab"><table><tr><th>Categoria</th><th>Lotação (N pessoas)</th></tr>
+<tr><td><b>1.ª</b></td><td>N &gt; 1000</td></tr>
+<tr><td><b>2.ª</b></td><td>500 &lt; N ≤ 1000</td></tr>
+<tr><td><b>3.ª</b></td><td>200 &lt; N ≤ 500</td></tr>
+<tr><td><b>4.ª</b></td><td>50 &lt; N ≤ 200</td></tr>
+<tr><td><b>5.ª</b></td><td>N ≤ 50</td></tr></table></div>
+<p>Fonte: <span class="ref">RTIEBT 801.2.0</span>. A lotação inclui o público e <b>todas as outras pessoas</b> que possam estar nos locais, acessíveis ou não ao público (funcionários incluídos).</p>
+<div class="caixa"><b class="t">Vários edifícios ou vários usos</b>Se um ERP tiver vários edifícios, ou se o mesmo edifício tiver vários tipos de ERP, a lotação conta-se como se fosse um único estabelecimento.</div>
+<h2>A regra comum a todos os ERP</h2>
+<p>Os circuitos dos locais <b>não acessíveis ao público</b> (armazém, escritório, cozinha) são comandados e protegidos por dispositivos <b>independentes</b> dos que protegem os locais acessíveis ao público <span class="ref">801.2.1.1.1</span>. Há exceções para aquecimento, ventilação e ar condicionado e para a iluminação normal dos ERP de 4.ª e 5.ª categoria.</p>
+<h2>Que tipos de ERP têm regras próprias</h2>
+<p>A secção 801.2 tem regras para edifícios administrativos, escolares, hospitalares, empreendimentos turísticos, comércio, recintos de espetáculos, parques de estacionamento cobertos e locais de culto.</p>
+<h2>O que a categoria decide no DL 96/2017</h2>
+<p>A categoria do ERP também decide se a instalação precisa de <b>técnico responsável pela exploração</b> ou de <b>inspeção periódica</b>. O enquadramento geral (declaração, inspeção ou projeto) está no artigo sobre o <a href="quando-e-preciso-inspecao-projeto.html">DL 96/2017</a>.</p>"""),
 ]
 
 # Artigos de pladur: valores do e-book "Paredes e Tetos em Gesso Cartonado" (09-ebook-pladur),
@@ -413,6 +475,86 @@ ARTIGOS_GESSO = [
 <tr><td><b>H3</b></td><td>≤ 25 %</td><td>≤ 300 g/m²</td></tr></table></div>
 <p>Fonte: <span class="ref">Gyptec p. 11</span>, ensaio da EN 520. Para cozinhas e casas de banho, peça <b>H1</b>, a melhor das três.</p>
 <div class="caixa"><b class="t">Não esquecer</b>Em zonas húmidas os montantes ficam a no máximo <b>400 mm</b> entre eixos <span class="ref">Gyptec p. 28</span>, e a placa hidrófuga não dispensa a impermeabilização nas zonas de duche. As regras da parte elétrica da casa de banho (volumes e IP) estão num <a href="casa-de-banho-volumes-ip.html">artigo próprio</a>.</div>"""),
+
+("como-montar-parede-pladur-passo-a-passo",
+ "Como montar uma parede de pladur passo a passo (com as medidas do manual)",
+ "Raias, montantes, placas e portas pela ordem certa: fixações a 600 mm, montante 10 mm mais curto, placa 10 mm acima do chão, parafusos a 250 mm e a placa em L nas portas.",
+ """<h1>Como montar uma parede de pladur passo a passo</h1>
+<p class="lead">A ordem é sempre a mesma: <b>implantar → raias → montantes → placas</b> <span class="ref">Gyptec p. 61</span>. Na implantação marca-se no chão e no teto o eixo da parede, as portas e as caixas das instalações, com uma tolerância de ±20 mm <span class="ref">p. 118</span>.</p>
+<h2>1. Raias (os perfis do chão e do teto)</h2>
+<ul><li>Banda acústica colada em todas as raias, na face que toca o suporte <span class="ref">p. 62</span>.</li>
+<li>Fixações a <b>600 mm</b> no máximo (400 mm em suporte fraco), as das pontas a <b>50 mm</b> no máximo da extremidade. Peça com 500 mm ou mais: pelo menos 3 fixações <span class="ref">pp. 62–63</span>.</li>
+<li>Raia de baixo sobre laje de betão: película de polietileno por baixo; em cozinhas e casas de banho a película sobe 20 mm acima do revestimento final <span class="ref">p. 61</span>.</li>
+<li>Raias seguidas encostam topo a topo, <b>nunca sobrepostas</b> <span class="ref">p. 64</span>.</li>
+<li>Na porta, a raia de baixo pára e dobra a 90° com uma aba de <b>150 mm</b> ou mais <span class="ref">p. 64</span>.</li></ul>
+<h2>2. Montantes</h2>
+<ul><li>Comprimento = altura livre entre chão e teto <b>− 10 mm</b> <span class="ref">p. 65</span>.</li>
+<li>Os montantes intermédios entram de lado e rodam para a posição. <b>Não se aparafusam às raias</b>: ficam soltos para a parede poder trabalhar. Só se fixam nas portas, nos cruzamentos e nas zonas de cargas <span class="ref">p. 66</span>.</li>
+<li>Afastamento de 400 ou 600 mm, todos virados para o mesmo lado, com os furos de passagem à mesma altura <span class="ref">pp. 67–68</span>.</li>
+<li>Emendas com sobreposição mínima de 240 mm (montante 48), 350 mm (70) ou 450 mm (90), desfasadas entre montantes vizinhos <span class="ref">p. 65</span>.</li></ul>
+<h2>3. Portas e janelas</h2>
+<p>Por cima da porta, um pedaço de raia com as pontas dobradas a 90° (abas de ≥150 mm), aparafusado aos montantes da porta. Acrescentam-se pedaços de montante por cima do vão, na posição da modulação, para as juntas das placas terem onde apoiar <span class="ref">pp. 70–71</span>.</p>
+<h2>4. Placas</h2>
+<ul><li>Fecha-se <b>uma face</b>, passam-se as instalações, os reforços e o isolamento, e só depois se fecha a outra <span class="ref">p. 72</span>.</li>
+<li>Placas na vertical, encostadas ao teto e <b>10 mm acima do chão</b>; cada junta vertical cai em cima de um montante <span class="ref">p. 72</span>.</li>
+<li>Juntas desfasadas entre as duas faces; juntas de topo desfasadas pelo menos 400 mm e nenhum pedaço com menos de 350 mm <span class="ref">pp. 57, 73</span>.</li>
+<li>Parafusos PM a <b>250 mm</b> no máximo, a 10 mm do bordo comprido e 15 mm do bordo cortado, com a cabeça só embebida <span class="ref">pp. 55–56, 73–74</span>.</li>
+<li>Nas portas, as placas contornam o vão em <b>L</b> ("bandeira"), com a junta a 200 mm ou mais do canto <span class="ref">p. 75</span>.</li></ul>
+<div class="caixa erro"><b class="t">As 3 falhas que dão fissuras</b>Montantes intermédios aparafusados às raias, juntas alinhadas com o canto da porta e placa a tocar no chão. Todas evitáveis com as regras acima.</div>
+<p>Antes de escolher o montante, confirme a <a href="altura-maxima-parede-pladur.html">altura máxima</a> da parede.</p>"""),
+
+("teto-falso-pladur-distancia-perfis-suspensoes",
+ "Teto falso em pladur: distância entre perfis, suspensões e parafusos (Gyptec)",
+ "No teto, a BA13 vai a 500 mm entre perfis, não a 600. A tabela por ambiente e espessura, as suspensões a 1000 ou 750 mm, os parafusos a 200 mm e a montagem passo a passo.",
+ """<h1>Teto falso em pladur: distância entre perfis e suspensões</h1>
+<p class="lead">Um teto mal modulado não cai no primeiro dia: começa a fletir entre perfis e as juntas abrem meses depois. As distâncias certas estão no manual técnico do fabricante.</p>
+<h2>Direto ou suspenso?</h2>
+<p><b>Direto</b>: os perfis fixam-se à laje, e só serve se a laje tiver irregularidades inferiores a 10 mm. <b>Suspenso</b>: os perfis ficam pendurados por pendurais e suspensões, numa fiada (estrutura simples) ou em duas fiadas cruzadas (estrutura composta) <span class="ref">Gyptec pp. 44–45, 98</span>.</p>
+<h2>Distância máxima entre perfis</h2>
+<div class="tab"><table><tr><th>Ambiente</th><th>Placas</th><th>Distância máxima</th></tr>
+<tr><td>Seco</td><td>12,5 mm</td><td><b>500 mm</b></td></tr>
+<tr><td>Seco</td><td>15 mm ou mais</td><td><b>550 mm</b></td></tr>
+<tr><td>Húmido (cozinha, casa de banho)</td><td>1 × H1 de 15 mm ou mais</td><td><b>400 mm</b></td></tr>
+<tr><td>Húmido</td><td>2 × H1 de 12,5 mm</td><td><b>400 mm</b></td></tr>
+<tr><td>Húmido</td><td>2 × H1 de 15 mm</td><td><b>550 mm</b></td></tr></table></div>
+<p>Com as placas atravessadas aos perfis. Fonte: <span class="ref">Gyptec, tabela 27, p. 45</span>. Placas no mesmo sentido dos perfis só em ambiente seco e com perfis a 300 mm <span class="ref">p. 46</span>.</p>
+<div class="caixa erro"><b class="t">Os 600 mm das paredes não servem no teto</b>É comum ver tetos de BA13 montados a 600 mm. Fica fora do manual: com o tempo a placa flete e as juntas abrem.</div>
+<h2>Suspensões</h2>
+<div class="tab"><table><tr><th>Peso do teto</th><th>Estrutura simples</th><th>Estrutura composta</th></tr>
+<tr><td>15 a 30 kg/m² (1 placa ou 2 × 12,5)</td><td><b>1000 mm</b></td><td>750 mm</td></tr>
+<tr><td>30 a 50 kg/m² (2 × 15 mm ou mais)</td><td><b>750 mm</b></td><td>600 mm</td></tr></table></div>
+<p>Cada suspensão conta no máximo 25 kg. No peso entra o teto mais cerca de 10 kg/m² para luminárias e pequenas cargas. A caixa de ar não deve passar de <b>2,0 m</b> <span class="ref">Gyptec pp. 47–48</span>.</p>
+<h2>Montagem passo a passo</h2>
+<ol><li>Marcar a linha do teto em todas as paredes e a posição dos perfis na laje.</li>
+<li>Pendurais com a primeira fiada a 100 mm no máximo da parede paralela aos perfis <span class="ref">pp. 102–103</span>.</li>
+<li>Perfil perimetral com banda acústica, fixações a 600 mm <span class="ref">pp. 103–104</span>.</li>
+<li>Perfis portantes nivelados, apoiados no perimetral mas <b>não aparafusados</b> a ele, com a ponta a 8–10 mm da parede; emendas desfasadas pelo menos 500 mm <span class="ref">pp. 104–105</span>.</li>
+<li>Placas atravessadas, aparafusadas do centro para as pontas, com parafusos PM a <b>200 mm</b> no máximo <span class="ref">p. 106</span>.</li></ol>
+<p>Teto acabado: desvio máximo de 3 por mil e 2 cm em relação ao plano de referência <span class="ref">p. 119</span>. Luminárias: até 3 kg na placa, de 3 a 10 kg nos perfis, acima de 10 kg na laje (ver o artigo dos <a href="cabos-eletricos-dentro-pladur-rtiebt.html">cabos dentro do pladur</a>).</p>"""),
+
+("juntas-pladur-niveis-acabamento-q1-q2-q3-q4",
+ "Juntas do pladur e níveis de acabamento Q1, Q2, Q3 e Q4: qual pedir?",
+ "Q2 é o standard e o nível por defeito; Q4 é o barramento de toda a superfície. O que se faz em cada nível, a ordem do tratamento de juntas e as tolerâncias que se podem medir.",
+ """<h1>Juntas do pladur: níveis de acabamento Q1 a Q4</h1>
+<p class="lead">Metade das discussões no fim de uma obra de pladur é sobre o acabamento. A forma de as evitar é combinar o <b>nível de acabamento</b> antes do orçamento. Se ninguém disser nada, o nível por defeito é o <b>Q2</b> <span class="ref">Gyptec p. 120</span>.</p>
+<h2>Os 4 níveis</h2>
+<div class="tab"><table><tr><th>Nível</th><th>O que se faz</th><th>Para que acabamento</th></tr>
+<tr><td><b>Q1</b></td><td>Uma demão nas juntas com a fita e tapar os parafusos. Admite marcas.</td><td>Sem exigência decorativa (ex.: para levar azulejo)</td></tr>
+<tr><td><b>Q2</b></td><td>Q1 + segunda demão mais larga, sem marcas de ferramenta.</td><td>Tinta mate, papel com relevo. <b>O standard.</b></td></tr>
+<tr><td><b>Q3</b></td><td>Q2 + terceira demão ainda mais larga, alisada com material fino.</td><td>Pinturas finas e mate de textura fina</td></tr>
+<tr><td><b>Q4</b></td><td>Q2 + barramento de toda a superfície (camada &gt; 1 mm).</td><td>Tinta acetinada, verniz, papel vinílico, luz rasante</td></tr></table></div>
+<p>Fonte: <span class="ref">Gyptec, tabela 36, p. 121</span>. Nenhum nível elimina por completo as marcas com luz rasante; diminuem quanto mais alto o nível.</p>
+<div class="caixa"><b class="t">"Barrar o pladur" = Q4</b>Escreva o nível no orçamento: "acabamento Q2, pronto a pintar com tinta mate" ou "Q4, barramento integral". Evita discussões quando a luz da janela bater de lado.</div>
+<h2>A ordem do tratamento de juntas</h2>
+<ol><li>Juntas dos cantos (tetos e paredes).</li><li>Juntas planas dos tetos.</li><li>Juntas planas das paredes.</li><li>Cantoneiras de esquina.</li><li>Demãos de acabamento, pela mesma ordem <span class="ref">p. 112</span>.</li></ol>
+<p>Antes de começar: temperatura de pelo menos <b>5 °C</b> e humidade relativa até <b>80 %</b>, parafusos e placas corrigidos e superfícies limpas <span class="ref">p. 112</span>. A fita de papel assenta logo sobre a primeira camada de massa; as fitas encostam umas às outras (folga até 5 mm) e <b>nunca se sobrepõem</b> <span class="ref">pp. 113–114</span>.</p>
+<h2>Tolerâncias que se podem medir</h2>
+<div class="tab"><table><tr><th>O quê</th><th>Como se mede</th><th>Limite</th></tr>
+<tr><td>Planeza localizada</td><td>Régua de 200 mm, sobretudo nas juntas</td><td>≤ 1 mm</td></tr>
+<tr><td>Planeza geral</td><td>Régua de 2 m em qualquer direção</td><td>≤ 5 mm</td></tr>
+<tr><td>Implantação</td><td>Posição em relação ao projeto</td><td>± 20 mm</td></tr>
+<tr><td>Horizontalidade dos tetos</td><td>Plano de referência</td><td>≤ 3 ‰ e ≤ 2 cm</td></tr></table></div>
+<p>Fonte: <span class="ref">Gyptec pp. 118–119</span>. Na pintura, use tinta própria para placa de gesso; em geral nada de cal, silicatos ou tintas com pH acima de 11,5 <span class="ref">p. 122</span>.</p>"""),
 ]
 
 TODOS = ARTIGOS + ARTIGOS_GESSO
@@ -422,7 +564,7 @@ INDEX = """<h1>Regras elétricas em Portugal, explicadas por um eletricista</h1>
 <div class="lista">{lista}</div>
 {cta}
 <h2>Paredes e tetos em pladur (gesso cartonado)</h2>
-<p>Alturas máximas, cabos dentro das paredes de placa e preços por m², com a página do manual técnico de cada valor.</p>
+<p>Montagem passo a passo, alturas máximas, tetos falsos, acabamentos, cabos dentro das paredes de placa e preços por m², com a página do manual técnico de cada valor.</p>
 <div class="lista">{lista_gesso}</div>
 {cta_gesso}"""
 
