@@ -13,7 +13,8 @@ AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
 LOJA2 = "https://xereslucas.gumroad.com/l/gesso-cartonado"
 AMOSTRA2 = "https://xereslucas.gumroad.com/l/amostra-gesso"
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
-# Oferta de lançamento (código LANCAMENTO na Gumroad: 5 € de desconto, 20 usos, até 31/12/2026). Tirar depois disso.
+# Preço de lançamento até 31/12/2026: cada guia 9,90 € com IVA (Gumroad 9,34 € + 6 %), depois 14,90 €.
+# Pacote dos 2: sempre 14,90 € com IVA (Gumroad 14,05 €). Voltar a correr o construir.py a 1/1/2027.
 OFERTA_FIM = date(2026, 12, 31)
 AUTOR = "Lucas Xeres"
 HOJE = date.today().isoformat()
@@ -62,11 +63,19 @@ footer{text-align:center;font-size:14px;color:#5a6676;padding:20px}
 """
 
 
+def lancamento():
+    return date.today() <= OFERTA_FIM
+
+
+def preco():
+    return "9,90 €" if lancamento() else "14,90 €"
+
+
 def oferta(loja):
-    if date.today() > OFERTA_FIM:
+    if not lancamento():
         return ""
-    return (f'<p class="oferta">🎉 <b>Lançamento:</b> 9,90 € em vez de 14,90 € para as primeiras 20 compras, até 31/12. '
-            f'<a href="{loja}/LANCAMENTO">Usar o código LANCAMENTO</a></p>')
+    return (f'<p class="oferta">🎉 <b>Preço de lançamento:</b> 9,90 € com IVA em vez de 14,90 €, só até 31/12. '
+            f'E os 2 guias juntos por 14,90 €, o preço de um só. <a href="{loja}">Ver o guia</a></p>')
 
 
 def cta(gesso=False):
@@ -74,11 +83,11 @@ def cta(gesso=False):
         return f"""<div class="cta"><img src="img/livro-gesso.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado">
 <div>{oferta(LOJA2)}<h3>O guia prático do pladur em Portugal (47 páginas)</h3>
 <p>Alturas máximas, montagem de divisórias, forras e tetos, zonas húmidas, cargas, cabos segundo a RTIEBT e preços por m² com um orçamento resolvido. Cada valor com a página do manual técnico.</p>
-<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a></div></div>"""
+<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · {preco()}</a><a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a></div></div>"""
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
 <div>{oferta(LOJA)}<h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
-<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a>
+<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · {preco()}</a><a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a>
 <p style="margin:10px 0 0;font-size:15px">🧾 Grátis: <a href="https://xereslucas.gumroad.com/l/checklist-inspecao">checklist da inspeção elétrica</a> (PDF de 2 páginas para levar para a obra).</p></div></div>"""
 
 
