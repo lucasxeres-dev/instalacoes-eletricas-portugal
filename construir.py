@@ -92,7 +92,7 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 {cta(gesso) if artigo else ''}
 {'<h2>Leia também</h2><div class="lista">' + outros + '</div>' if artigo else ''}
 <p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. {AVISO_GESSO if gesso else AVISO_ELETRICA}</p>
-</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a></footer></body></html>"""
+</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="https://xereslucas.gumroad.com/affiliates">Recomende os guias e ganhe 30 %</a></footer></body></html>"""
 
 
 # (slug, título, descrição curta para a lista e para o Google, corpo HTML)
