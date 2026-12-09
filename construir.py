@@ -118,7 +118,7 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 {cta(gesso) if artigo else ''}
 {'<h2>Leia também</h2><div class="lista">' + outros + '</div>' if artigo else ''}
 <p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. {AVISO_GESSO if gesso else AVISO_ELETRICA}</p>
-</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="https://xereslucas.gumroad.com/affiliates">Recomende os guias e ganhe 30 %</a></footer>{CONTADOR}</body></html>"""
+</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="recomendar.html">Recomende os guias e ganhe 30 %</a></footer>{CONTADOR}</body></html>"""
 
 
 # (slug, título, descrição curta para a lista e para o Google, corpo HTML)
@@ -594,6 +594,28 @@ INDEX = """<h1>Regras elétricas em Portugal, explicadas por um eletricista</h1>
 {cta_gesso}"""
 
 
+AFILIADOS = "https://xereslucas.gumroad.com/affiliates"
+RECOMENDAR = f"""<h1>Recomende os guias e ganhe 30 % de cada venda</h1>
+<p class="lead">Tem uma página, um grupo, um canal ou um curso de eletricidade, obra ou remodelação? Partilhe os guias com o seu link pessoal e receba <b>30 % de cada venda</b> que vier dele. Não precisa de aparecer nem de vender nada pessoalmente.</p>
+<h2>Quanto ganha</h2>
+<div class="tab"><table><tr><th>Produto</th><th>Preço (com IVA)</th><th>A sua parte, até</th></tr>
+<tr><td>Instalações Elétricas em Portugal</td><td>9,90 € até 31/12</td><td>2,80 €</td></tr>
+<tr><td>Paredes e Tetos em Gesso Cartonado</td><td>9,90 € até 31/12</td><td>2,80 €</td></tr>
+<tr><td>Os 2 guias</td><td>14,90 €</td><td>4,20 €</td></tr></table></div>
+<p>A comissão é calculada e paga diretamente pela Gumroad (a loja onde os guias estão à venda), sobre o preço sem IVA; depois das taxas da loja o valor pode ficar um pouco abaixo.</p>
+<h2>Como entrar, em 3 passos</h2>
+<ol><li>Abra o <a href="{AFILIADOS}">formulário de afiliado</a>. Está em inglês: no campo <b>Promotion</b> escreva, em português, onde vai partilhar (ex.: "grupo de eletricistas no Facebook com 3000 membros").</li>
+<li>Se ainda não tiver conta na Gumroad, ela pede para criar uma (é grátis).</li>
+<li>Depois de aprovado, recebe por email o seu link pessoal. Cada compra feita por esse link conta para si.</li></ol>
+<h2>Para quem faz sentido</h2>
+<ul><li>Centros de formação e formadores de eletricidade ou de construção a seco.</li>
+<li>Páginas e grupos de obra, remodelação e bricolage em Portugal.</li>
+<li>Comunidades de brasileiros em Portugal.</li>
+<li>Lojas de material elétrico ou de pladur que queiram dar uma ajuda aos clientes.</li></ul>
+<p>Pode ver o conteúdo antes de recomendar: as <a href="{AMOSTRA}">amostras grátis</a> têm os 3 primeiros capítulos de cada guia.</p>
+<p><a class="g" style="display:inline-block;background:#f2a900;color:#071f38;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none" href="{AFILIADOS}">Quero ser afiliado</a></p>"""
+
+
 def main():
     DOCS.mkdir(exist_ok=True)
     for slug, titulo, desc, corpo in TODOS:
@@ -604,14 +626,18 @@ def main():
         "index", "Instalações Elétricas em Portugal: regras explicadas para eletricistas",
         "RTIEBT, DL 96/2017, casas de banho, carregadores de carros elétricos, autoconsumo e paredes de pladur explicados em português do Brasil, com a referência oficial de cada regra.",
         INDEX.format(lista=lista, cta=cta(), lista_gesso=lista_gesso, cta_gesso=cta(True)), artigo=False), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS]
+    (DOCS / "recomendar.html").write_text(pagina(
+        "recomendar", "Recomende os guias e ganhe 30 % de cada venda",
+        "Programa de afiliados dos guias Instalações Elétricas em Portugal e Paredes e Tetos em Gesso Cartonado: partilhe o seu link e receba 30 % de cada venda.",
+        RECOMENDAR, artigo=False), encoding="utf-8")
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html"]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")  # prova de dono do site para o IndexNow (Bing e outros)
-    print(f"{len(TODOS) + 1} páginas em {DOCS}")
+    print(f"{len(TODOS) + 2} páginas em {DOCS}")
 
 
 if __name__ == "__main__":
