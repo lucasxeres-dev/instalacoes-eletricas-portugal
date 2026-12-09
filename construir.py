@@ -10,6 +10,8 @@ from pathlib import Path
 BASE = "https://lucasxeres-dev.github.io/instalacoes-eletricas-portugal/"
 LOJA = "https://xereslucas.gumroad.com/l/instalacoes-eletricas-portugal"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
+LOJA2 = "https://xereslucas.gumroad.com/l/gesso-cartonado"
+AMOSTRA2 = "https://xereslucas.gumroad.com/l/amostra-gesso"
 AUTOR = "Lucas Xeres"
 HOJE = date.today().isoformat()
 DOCS = Path(__file__).parent / "docs"
@@ -49,11 +51,23 @@ footer{text-align:center;font-size:14px;color:#5a6676;padding:20px}
 """
 
 
-def cta():
+def cta(gesso=False):
+    if gesso:
+        return f"""<div class="cta"><img src="img/livro-gesso.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado">
+<div><h3>O guia prático do pladur em Portugal (47 páginas)</h3>
+<p>Alturas máximas, montagem de divisórias, forras e tetos, zonas húmidas, cargas, cabos segundo a RTIEBT e preços por m² com um orçamento resolvido. Cada valor com a página do manual técnico.</p>
+<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · 14,90 €</a></div></div>"""
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
 <div><h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
 <a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a></div></div>"""
+
+
+AVISO_ELETRICA = ("Os valores foram conferidos no texto oficial (Diário da República e EUR-Lex) em novembro de 2026. "
+                  "Não substitui a leitura do texto oficial nem o projeto de um técnico habilitado.")
+AVISO_GESSO = ("Os valores vêm do manual técnico do fabricante (Gyptec, 3.ª edição) e da RTIEBT, conferidos em dezembro de 2026. "
+               "Siga sempre a ficha técnica do sistema que vai montar. Pladur® é uma marca registada do respetivo titular; "
+               "aqui é usado apenas como o nome comum do gesso cartonado.")
 
 
 def pagina(slug, titulo, descricao, corpo, artigo=True):
@@ -61,7 +75,8 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
     ld = ""
     if artigo:
         ld = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{titulo}","description":"{descricao}","author":{{"@type":"Person","name":"{AUTOR}"}},"dateModified":"{HOJE}","inLanguage":"pt-BR","image":"{BASE}img/capa.jpg","mainEntityOfPage":"{url}"}}</script>"""
-    outros = "".join(f'<a href="{s}.html"><b>{t}</b>{d}</a>' for s, t, d, _ in ARTIGOS if s != slug)
+    gesso = slug in {s for s, *_ in ARTIGOS_GESSO}
+    outros = "".join(f'<a href="{s}.html"><b>{t}</b>{d}</a>' for s, t, d, _ in TODOS if s != slug)
     return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo}</title><meta name="description" content="{descricao}">
@@ -70,12 +85,12 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 <meta property="og:description" content="{descricao}"><meta property="og:image" content="{BASE}img/capa.jpg"><meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>{ld}</head><body>
-<header><div class="in"><a href="./">⚡ Instalações Elétricas em Portugal</a><a class="btn" href="{AMOSTRA}">Amostra grátis</a></div></header>
+<header><div class="in"><a href="./">⚡ Instalações Elétricas em Portugal</a><a class="btn" href="{AMOSTRA2 if gesso else AMOSTRA}">Amostra grátis</a></div></header>
 <main>{corpo}
-{cta() if artigo else ''}
+{cta(gesso) if artigo else ''}
 {'<h2>Leia também</h2><div class="lista">' + outros + '</div>' if artigo else ''}
-<p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. Os valores foram conferidos no texto oficial (Diário da República e EUR-Lex) em novembro de 2026. Não substitui a leitura do texto oficial nem o projeto de um técnico habilitado.</p>
-</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia completo</a> · <a href="{AMOSTRA}">Amostra grátis</a></footer></body></html>"""
+<p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. {AVISO_GESSO if gesso else AVISO_ELETRICA}</p>
+</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a></footer></body></html>"""
 
 
 # (slug, título, descrição curta para a lista e para o Google, corpo HTML)
@@ -244,28 +259,107 @@ ARTIGOS = [
 <p>As verificações periódicas incluem o isolamento, a eficácia do corte automático, as proteções contra sobreintensidades e o aperto das ligações <span class="ref">621.1</span>. Algumas instalações sem técnico de exploração têm inspeção obrigatória <b>de 5 em 5 anos</b> (DL 96/2017, art. 19.º).</p>"""),
 ]
 
+# Artigos de pladur: valores do e-book "Paredes e Tetos em Gesso Cartonado" (09-ebook-pladur),
+# conferidos no manual técnico Gyptec (3.ª ed.) e na RTIEBT a 09/12/2026.
+ARTIGOS_GESSO = [
+("altura-maxima-parede-pladur",
+ "Altura máxima de uma parede de pladur: montante 48, 70 ou 90?",
+ "Com uma placa por face, o montante 48 a 600 mm só chega a 2,60 m. A tabela das alturas máximas por montante, afastamento e número de placas, com o exemplo de um pé-direito de 2,70 m.",
+ """<h1>Altura máxima de uma parede de pladur: montante 48, 70 ou 90?</h1>
+<p class="lead">Uma divisória em gesso cartonado não pode ser mais alta do que a estrutura aguenta sem fletir. A altura máxima depende de três escolhas: a largura do montante, a distância entre montantes e o número de placas em cada face.</p>
+<h2>400 ou 600 mm entre montantes?</h2>
+<p>Os montantes ficam a <b>400 mm</b> ou a <b>600 mm</b> entre eixos. Os 600 mm só valem em ambiente seco. Em cozinhas e casas de banho (humidade média ou elevada) o máximo é 400 mm <span class="ref">Gyptec p. 28</span>, e para levar azulejo também se aconselham 400 mm <span class="ref">Gyptec p. 122</span>.</p>
+<h2>A tabela das alturas máximas</h2>
+<div class="tab"><table><tr><th>Montante</th><th>Afastamento</th><th>1 placa por face</th><th>2 placas por face</th></tr>
+<tr><td>48</td><td>600 mm</td><td><b>2,60 m</b></td><td>3,00 m</td></tr>
+<tr><td>48</td><td>400 mm</td><td><b>2,80 m</b></td><td>3,30 m</td></tr>
+<tr><td>70</td><td>600 mm</td><td><b>3,20 m</b></td><td>3,85 m</td></tr>
+<tr><td>70</td><td>400 mm</td><td><b>3,55 m</b></td><td>4,25 m</td></tr>
+<tr><td>90</td><td>600 mm</td><td><b>3,75 m</b></td><td>4,45 m</td></tr>
+<tr><td>90</td><td>400 mm</td><td><b>4,10 m</b></td><td>4,95 m</td></tr></table></div>
+<p>Divisórias de estrutura simples. "1 placa por face" = 12,5 a menos de 18 mm; "2 placas por face" = 25 a menos de 30,5 mm. Fonte: <span class="ref">Gyptec, tabela 15, p. 32</span>. Com montantes em H os valores sobem (por exemplo, 48 a 600 mm com uma placa passa a 2,95 m).</p>
+<div class="caixa"><b class="t">Exemplo: pé-direito de 2,70 m</b>Uma parede de 2,70 m com uma BA13 de cada lado <b>não cabe</b> no montante 48 a 600 mm (máximo 2,60 m). Há três saídas: 48 a 400 mm (2,80 m), duas placas por face com 48 a 600 mm (3,00 m) ou montante 70 a 600 mm (3,20 m). A mais barata costuma ser o montante 70: gasta o mesmo número de montantes e placas, só o perfil é um pouco mais caro.</div>
+<h2>E o comprimento?</h2>
+<p>Uma parede comprida também verga. Entre dois pontos firmes, com uma placa de 12,5 mm por face, o comprimento livre não deve passar dos <b>5 m</b>; com duas placas, <b>8 m</b> <span class="ref">Gyptec, tabela 19, p. 35</span>. Numa divisória faz-se uma junta de dilatação a cada <b>15 m</b> <span class="ref">Gyptec p. 36</span>.</p>
+<div class="caixa erro"><b class="t">Cuidado</b>As tabelas só valem se a parede estiver bem presa em cima e em baixo e se os perfis tiverem a inércia mínima do manual. Perfis mais finos do que o indicado baixam a altura máxima.</div>"""),
+
+("cabos-eletricos-dentro-pladur-rtiebt",
+ "Cabos elétricos dentro do pladur: o que exige a RTIEBT (521.9.5)",
+ "Fio solto sem tubo dentro de uma parede de placa é uma das falhas mais fáceis de apanhar na inspeção. As regras da RTIEBT para os ocos da construção, os códigos de deficiência da DGEG e a ordem de trabalho com o montador.",
+ """<h1>Cabos elétricos dentro do pladur: o que exige a RTIEBT</h1>
+<p class="lead">Uma parede de placa é um <b>oco da construção</b>. É ótima para passar cabos e tubos, mas tem regras: as da RTIEBT para a instalação elétrica e as do fabricante para não estragar a parede.</p>
+<h2>As regras da RTIEBT para os ocos</h2>
+<ul><li>As canalizações são feitas com <b>cabos</b> (mono ou multicondutores) ou com <b>condutores isolados dentro de tubo</b>.</li>
+<li>Têm de poder ser enfiadas e retiradas <b>sem abrir a parede</b>.</li>
+<li>Cabos, condutores e tubos postos diretamente no oco têm de ser <b>não propagadores da chama</b>.</li>
+<li>O oco tem de deixar os tubos entrar livremente.</li>
+<li>Os cabos podem ir <b>sem tubo</b> se a menor dimensão do oco tiver pelo menos <b>20 mm</b> em todo o comprimento e se os cabos não ocuparem mais de <b>1/4</b> da secção do oco.</li></ul>
+<p>Fonte: <span class="ref">RTIEBT 521.9.5</span>. Para as secções, os ocos da construção são os modos de instalação 21 a 23 do <span class="ref">quadro 52H</span> (métodos de referência B2 ou B).</p>
+<div class="caixa erro"><b class="t">Na inspeção</b>A lista de deficiências das inspeções às instalações de tipo C (Despacho DGEG n.º 4/2018) tem códigos próprios: canalizações mal constituídas nos ocos (521.9.5.1), condutores, cabos ou tubos propagadores da chama (521.9.5.2) e ocos que não deixam os tubos entrar livremente (521.9.5.3). Fio H07V-U solto, sem tubo, dentro da parede é das falhas mais fáceis de apanhar.</div>
+<h2>O que diz o fabricante da placa</h2>
+<ul><li>Marcar as caixas na implantação, para não ter de cortar perfis. Se for mesmo preciso, pôr perfis de reforço <span class="ref">Gyptec p. 58</span>.</li>
+<li>Montar os montantes com os furos de passagem à mesma altura: é por eles que os tubos passam na horizontal <span class="ref">Gyptec p. 68</span>.</li>
+<li>Caixas nas duas faces <b>desfasadas</b>, nunca costas com costas (mau para o som e para o fogo) <span class="ref">Gyptec pp. 58–59</span>.</li>
+<li>Nos tetos, luminárias até 3 kg vão à placa, de 3 a 10 kg aos perfis e acima de 10 kg à laje <span class="ref">Gyptec p. 127</span>.</li></ul>
+<h2>A ordem de trabalho certa</h2>
+<ol><li><b>Montador:</b> raias, montantes (furos alinhados) e as placas de uma face.</li>
+<li><b>Eletricista:</b> tubos, caixas de derivação e ramais em espera. Fotografe a parede aberta com uma fita métrica à vista.</li>
+<li><b>Montador:</b> isolamento e fecho da segunda face <span class="ref">Gyptec p. 72</span>.</li>
+<li><b>Eletricista:</b> furos das caixas com serra de copo e caixas próprias para paredes ocas, com garras.</li></ol>
+<p>As regras da parte elétrica (secções, proteções, casas de banho, ensaios) estão no outro guia do mesmo autor, <a href="index.html">Instalações Elétricas em Portugal</a>.</p>"""),
+
+("preco-parede-pladur-m2-portugal",
+ "Quanto custa uma parede de pladur por m² em Portugal (2026)",
+ "Mediana de 29,40 €/m² para uma divisória pronta a pintar e 28,75 €/m² para teto falso, segundo 10 fontes portuguesas. Com o exemplo de uma parede de 4 × 2,50 m e a regra do IVA a 6 %.",
+ """<h1>Quanto custa uma parede de pladur por m² em Portugal</h1>
+<p class="lead">Recolhi os preços por m² publicados em 10 fontes públicas portuguesas (plataformas de orçamentos, geradores de preços, guias e empresas) a 6 de dezembro de 2026. Quando a fonte dá um intervalo, conta o ponto médio.</p>
+<div class="tab"><table><tr><th>Trabalho</th><th>Valores encontrados</th><th>Mediana</th></tr>
+<tr><td>Divisória simples, material + mão de obra, pronta a pintar</td><td>17 a 34,40 €/m² (7 fontes)</td><td><b>29,40 €/m²</b></td></tr>
+<tr><td>Teto falso contínuo, material + mão de obra</td><td>18,13 a 45 €/m² (6 fontes)</td><td><b>28,75 €/m²</b></td></tr>
+<tr><td>Só mão de obra, parede</td><td>11 a 16,24 €/m² (5 fontes)</td><td><b>14 €/m²</b></td></tr>
+<tr><td>Só mão de obra, teto</td><td>8,46 a 11 €/m² (2 fontes)</td><td><b>9,73 €/m²</b></td></tr>
+<tr><td>Pintura (primário + 2 demãos)</td><td>7,50 a 15 €/m² (2 fontes)</td><td><b>11,25 €/m²</b></td></tr></table></div>
+<p>A maioria das fontes não diz se o valor inclui IVA. Use estes números como referência e ajuste à zona, ao acesso e à quantidade de obra.</p>
+<h2>Exemplo: divisória de 4,00 × 2,50 m</h2>
+<p>Montante 48 a 600 mm, uma BA13 por face e lã mineral. A altura máxima desta solução é 2,60 m, por isso cumpre. São <b>10 m²</b> de parede (mede-se uma vez, mesmo tendo duas faces).</p>
+<ul><li>Parede: 10 m² × 29,40 € = <b>294 €</b></li>
+<li>Lã mineral: 10 m² × cerca de 4 € = <b>40 €</b></li>
+<li>Pintura das duas faces, se o cliente quiser: 20 m² × 11,25 € = <b>225 €</b></li></ul>
+<p>Total de referência: <b>cerca de 560 €</b>.</p>
+<h2>IVA a 6 % ou 23 %?</h2>
+<p>Em empreitadas de remodelação, reparação ou conservação de casas de habitação, a taxa pode ser de <b>6 %</b> <span class="ref">CIVA, Lista I, verba 2.27</span>. Os materiais só beneficiam dos 6 % se não passarem de <b>20 %</b> do valor global do trabalho; acima disso, os materiais pagam 23 %. Obra nova, comércio e serviços pagam 23 %. Confirme sempre com o seu contabilista.</p>
+<div class="caixa"><b class="t">O que escrever no orçamento</b>O sistema (ex.: "divisória 48/600, 1 × BA13 por face, lã mineral 40 mm"), o acabamento (Q2 ou Q4), o que inclui e o que não inclui (pintura, rodapés, eletricidade), a regra dos vãos, o prazo e a taxa de IVA. Um orçamento claro vende mais do que um preço baixo.</div>"""),
+]
+
+TODOS = ARTIGOS + ARTIGOS_GESSO
+
 INDEX = """<h1>Regras elétricas em Portugal, explicadas por um eletricista</h1>
 <p class="lead">Artigos curtos e práticos sobre a RTIEBT, o DL 96/2017, casas de banho, carregadores de carros elétricos e autoconsumo, em português do Brasil e com a referência oficial de cada regra. Para quem trabalha (ou quer trabalhar) como eletricista em Portugal.</p>
 <div class="lista">{lista}</div>
-{cta}"""
+{cta}
+<h2>Paredes e tetos em pladur (gesso cartonado)</h2>
+<p>Alturas máximas, cabos dentro das paredes de placa e preços por m², com a página do manual técnico de cada valor.</p>
+<div class="lista">{lista_gesso}</div>
+{cta_gesso}"""
 
 
 def main():
     DOCS.mkdir(exist_ok=True)
-    for slug, titulo, desc, corpo in ARTIGOS:
+    for slug, titulo, desc, corpo in TODOS:
         (DOCS / f"{slug}.html").write_text(pagina(slug, titulo, desc, corpo), encoding="utf-8")
     lista = "".join(f'<a href="{s}.html"><b>{t}</b>{d}</a>' for s, t, d, _ in ARTIGOS)
+    lista_gesso = "".join(f'<a href="{s}.html"><b>{t}</b>{d}</a>' for s, t, d, _ in ARTIGOS_GESSO)
     (DOCS / "index.html").write_text(pagina(
         "index", "Instalações Elétricas em Portugal: regras explicadas para eletricistas",
-        "RTIEBT, DL 96/2017, casas de banho, carregadores de carros elétricos e autoconsumo explicados em português do Brasil, com a referência oficial de cada regra.",
-        INDEX.format(lista=lista, cta=cta()), artigo=False), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in ARTIGOS]
+        "RTIEBT, DL 96/2017, casas de banho, carregadores de carros elétricos, autoconsumo e paredes de pladur explicados em português do Brasil, com a referência oficial de cada regra.",
+        INDEX.format(lista=lista, cta=cta(), lista_gesso=lista_gesso, cta_gesso=cta(True)), artigo=False), encoding="utf-8")
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"{len(ARTIGOS) + 1} páginas em {DOCS}")
+    print(f"{len(TODOS) + 1} páginas em {DOCS}")
 
 
 if __name__ == "__main__":
