@@ -12,6 +12,7 @@ LOJA = "https://xereslucas.gumroad.com/l/instalacoes-eletricas-portugal"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
 LOJA2 = "https://xereslucas.gumroad.com/l/gesso-cartonado"
 AMOSTRA2 = "https://xereslucas.gumroad.com/l/amostra-gesso"
+PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
 AUTOR = "Lucas Xeres"
 HOJE = date.today().isoformat()
 INDEXNOW = "0834a1f775c8f8b4b809ccb6bfc429e1"  # chave pública do IndexNow (não é segredo: fica no próprio site)
@@ -57,11 +58,11 @@ def cta(gesso=False):
         return f"""<div class="cta"><img src="img/livro-gesso.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado">
 <div><h3>O guia prático do pladur em Portugal (47 páginas)</h3>
 <p>Alturas máximas, montagem de divisórias, forras e tetos, zonas húmidas, cargas, cabos segundo a RTIEBT e preços por m² com um orçamento resolvido. Cada valor com a página do manual técnico.</p>
-<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · 14,90 €</a></div></div>"""
+<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a></div></div>"""
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
 <div><h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
-<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a></div></div>"""
+<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a></div></div>"""
 
 
 AVISO_ELETRICA = ("Os valores foram conferidos no texto oficial (Diário da República e EUR-Lex) em novembro de 2026. "
