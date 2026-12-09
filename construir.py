@@ -62,7 +62,8 @@ def cta(gesso=False):
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
 <div><h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
-<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a></div></div>"""
+<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · 14,90 €</a><a class="s" href="{PACOTE}">Os 2 guias · 22,35 €</a>
+<p style="margin:10px 0 0;font-size:15px">🧾 Grátis: <a href="https://xereslucas.gumroad.com/l/checklist-inspecao">checklist da inspeção elétrica</a> (PDF de 2 páginas para levar para a obra).</p></div></div>"""
 
 
 AVISO_ELETRICA = ("Os valores foram conferidos no texto oficial (Diário da República e EUR-Lex) em novembro de 2026. "
