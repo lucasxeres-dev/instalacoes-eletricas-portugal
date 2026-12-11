@@ -12,6 +12,7 @@ LOJA = "https://xereslucas.gumroad.com/l/instalacoes-eletricas-portugal"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
 LOJA2 = "https://xereslucas.gumroad.com/l/gesso-cartonado"
 AMOSTRA2 = "https://xereslucas.gumroad.com/l/amostra-gesso"
+GRUPO = "https://www.facebook.com/groups/1198606599395147"  # grupo Obras em Portugal (Facebook)
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
 # Preço de lançamento até 31/12/2026: cada guia 9,90 € com IVA (Gumroad 9,34 € + 6 %), depois 14,90 €.
 # Pacote dos 2: sempre 14,90 € com IVA (Gumroad 14,05 €). Voltar a correr o construir.py a 1/1/2027.
@@ -118,7 +119,7 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 {cta(gesso) if artigo else ''}
 {'<h2>Leia também</h2><div class="lista">' + outros + '</div>' if artigo else ''}
 <p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. {AVISO_GESSO if gesso else AVISO_ELETRICA}</p>
-</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="recomendar.html">Recomende os guias e ganhe 30 %</a></footer>{CONTADOR}</body></html>"""
+</main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="recomendar.html">Recomende os guias e ganhe 30 %</a><br><a href="{GRUPO}">Dúvidas de obra? Entre no grupo grátis do Facebook "Obras em Portugal"</a></footer>{CONTADOR}</body></html>"""
 
 
 # (slug, título, descrição curta para a lista e para o Google, corpo HTML)
