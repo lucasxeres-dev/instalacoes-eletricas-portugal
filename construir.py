@@ -7,6 +7,8 @@ que foi conferido no texto oficial (Diário da República e EUR-Lex) a 08/12/202
 from datetime import date
 from pathlib import Path
 
+import teste_obra
+
 BASE = "https://lucasxeres-dev.github.io/instalacoes-eletricas-portugal/"
 LOJA = "https://xereslucas.gumroad.com/l/instalacoes-eletricas-portugal"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
@@ -586,6 +588,7 @@ ARTIGOS_GESSO = [
 TODOS = ARTIGOS + ARTIGOS_GESSO
 
 INDEX = """<h1>Regras elétricas em Portugal, explicadas por um eletricista</h1>
+<div class="caixa" style="border-color:#2f8a83"><b class="t">🏠 Vai remodelar a casa?</b>Faça o <a href="teste-obra-bem-feita.html"><b>teste grátis "A sua obra está bem feita?"</b></a>: 20 verificações simples no telemóvel e a lista de problemas pronta a enviar ao empreiteiro pelo WhatsApp.</div>
 <p class="lead">Artigos curtos e práticos sobre a RTIEBT, o DL 96/2017, casas de banho, carregadores de carros elétricos e autoconsumo, em português do Brasil e com a referência oficial de cada regra. Para quem trabalha (ou quer trabalhar) como eletricista em Portugal.</p>
 <div class="lista">{lista}</div>
 {cta}
@@ -631,14 +634,15 @@ def main():
         "recomendar", "Recomende os guias e ganhe 30 % de cada venda",
         "Programa de afiliados dos guias Instalações Elétricas em Portugal e Paredes e Tetos em Gesso Cartonado: partilhe o seu link e receba 30 % de cada venda.",
         RECOMENDAR, artigo=False), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html"]
+    (DOCS / f"{teste_obra.SLUG}.html").write_text(teste_obra.html(BASE, CSS, CONTADOR, GRUPO), encoding="utf-8")
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html"]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")  # prova de dono do site para o IndexNow (Bing e outros)
-    print(f"{len(TODOS) + 2} páginas em {DOCS}")
+    print(f"{len(TODOS) + 3} páginas em {DOCS}")
 
 
 if __name__ == "__main__":
