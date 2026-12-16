@@ -7,6 +7,7 @@ que foi conferido no texto oficial (Diário da República e EUR-Lex) a 08/12/202
 from datetime import date
 from pathlib import Path
 
+import calc_obra
 import teste_obra
 
 BASE = "https://lucasxeres-dev.github.io/instalacoes-eletricas-portugal/"
@@ -589,6 +590,7 @@ TODOS = ARTIGOS + ARTIGOS_GESSO
 
 INDEX = """<h1>Regras elétricas em Portugal, explicadas por um eletricista</h1>
 <div class="caixa" style="border-color:#2f8a83"><b class="t">🏠 Vai remodelar a casa?</b>Faça o <a href="teste-obra-bem-feita.html"><b>teste grátis "A sua obra está bem feita?"</b></a>: 20 verificações simples no telemóvel e a lista de problemas pronta a enviar ao empreiteiro pelo WhatsApp.</div>
+<div class="caixa" style="border-color:#f2a900"><b class="t">💶 Quanto custa a sua obra?</b>Use a <a href="quanto-custa-obra.html"><b>calculadora grátis de preços de remodelação</b></a>: casa de banho, cozinha, pintura, chão ou a casa toda, com material, mão de obra e IVA. Compare com o orçamento que recebeu.</div>
 <p class="lead">Artigos curtos e práticos sobre a RTIEBT, o DL 96/2017, casas de banho, carregadores de carros elétricos e autoconsumo, em português do Brasil e com a referência oficial de cada regra. Para quem trabalha (ou quer trabalhar) como eletricista em Portugal.</p>
 <div class="lista">{lista}</div>
 {cta}
@@ -635,14 +637,15 @@ def main():
         "Programa de afiliados dos guias Instalações Elétricas em Portugal e Paredes e Tetos em Gesso Cartonado: partilhe o seu link e receba 30 % de cada venda.",
         RECOMENDAR, artigo=False), encoding="utf-8")
     (DOCS / f"{teste_obra.SLUG}.html").write_text(teste_obra.html(BASE, CSS, CONTADOR, GRUPO), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html"]
+    (DOCS / f"{calc_obra.SLUG}.html").write_text(calc_obra.html(BASE, CSS, CONTADOR, GRUPO), encoding="utf-8")
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html"]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")  # prova de dono do site para o IndexNow (Bing e outros)
-    print(f"{len(TODOS) + 3} páginas em {DOCS}")
+    print(f"{len(TODOS) + 4} páginas em {DOCS}")
 
 
 if __name__ == "__main__":

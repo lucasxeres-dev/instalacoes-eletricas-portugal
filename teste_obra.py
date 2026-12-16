@@ -153,6 +153,7 @@ def html(base, css_site, contador, grupo):
 <div class="guia"><h3>Quer as 50 verificações, com as regras e as medidas?</h3>
 <p>O guia <b>"A Minha Obra Está Bem Feita?"</b> (PDF, 18 páginas) tem as 50 verificações por fase da obra, o sinal de alarme de cada uma, as tolerâncias e a regra de onde vem (RTIEBT, Decreto Regulamentar 23/95, manual Gyptec), o kit do dono de obra e o que fazer quando encontra um problema.</p>
 <a class="g" href="{G3}">Ver o guia · 4,90 €</a><a class="k" href="{KIT}">ou os 9 guias e folhas de obra por 29,90 €</a></div>
+<p>Ainda vai pedir orçamentos? Veja primeiro <a href="quanto-custa-obra.html"><b>quanto deve custar a sua obra</b></a> (calculadora grátis).</p>
 <h2>Conhece alguém que vai remodelar?</h2>
 <div class="acoes"><button class="wa" onclick="partilha('wa')">Partilhar no WhatsApp</button><button class="fb" onclick="partilha('fb')">Partilhar no Facebook</button></div>
 <p style="margin-top:18px">Dúvidas durante a obra? Pergunte no grupo grátis <a href="{grupo}">Obras em Portugal</a> no Facebook.</p>
