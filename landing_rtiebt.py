@@ -71,6 +71,14 @@ summary{font-weight:800;color:#0d3b66;cursor:pointer}
 #consent{position:fixed;left:10px;right:10px;bottom:74px;max-width:560px;margin:0 auto;background:#fff;color:#1b2330;border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:30;font-size:13px;line-height:1.4;display:none}
 #consent button{font:inherit;font-weight:800;border:0;border-radius:8px;padding:6px 12px;margin:6px 6px 0 0;cursor:pointer}
 #consent .sim{background:#0d3b66;color:#fff}#consent .nao{background:#e6eef7;color:#0d3b66}
+
+/* o gumroad.js injeta estilos em .gumroad-button: forçar os nossos */
+a.gumroad-button{font-family:inherit!important;text-shadow:none!important;background-image:none!important;line-height:1.35!important;height:auto!important}
+.gumroad-button-logo{display:none!important}
+a.comprar.gumroad-button{display:block!important;text-align:center!important;background:#f2a900!important;color:#071f38!important;font-weight:900!important;font-size:19px!important;padding:16px 18px!important;border-radius:14px!important;box-shadow:0 4px 0 #b97f00!important;border:0!important;width:auto!important;margin:14px 0 6px!important}
+header a.btn.gumroad-button{background:#f2a900!important;color:#071f38!important;padding:8px 14px!important;border-radius:10px!important;font-size:14px!important;font-weight:800!important;box-shadow:none!important;border:0!important}
+.extras a.gumroad-button{display:flex!important;background:#fff!important;color:#1b2330!important;font-weight:400!important;font-size:17px!important;padding:12px 14px!important;border-radius:12px!important;border:0!important;box-shadow:0 1px 3px rgba(13,59,102,.12)!important;text-align:left!important}
+.fixo a.gumroad-button{display:block!important;background:#f2a900!important;color:#071f38!important;font-weight:900!important;font-size:17px!important;padding:12px!important;border-radius:12px!important;border:0!important;box-shadow:none!important}
 @media(max-width:560px){.hero h1{font-size:27px}.hero-flex{gap:14px}.hero-flex img{width:104px}.hero .lead{font-size:16.5px}.hero .oferta{font-size:14px}.dores{grid-template-columns:1fr}.caps{columns:1}.fixo{display:block}main{padding-bottom:90px}}
 """
 
@@ -82,8 +90,8 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
               else "<b>14,90 € com IVA</b>, pagamento único.")
     galeria = "".join(f'<figure><img loading="lazy" src="img/{f}" alt="{c}"><figcaption>{c}</figcaption></figure>' for f, c in PAGINAS)
     caps = "".join(f"<li>{c}</li>" for c in CAPITULOS)
-    extras = "".join(f'<a data-gumroad-overlay-checkout="true" href="{u}"><span><b>{t}</b><br>{d}</span><span class="p">{pr}</span></a>' for u, t, d, pr in EXTRAS)
-    botao = (f'<a class="comprar" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">'
+    extras = "".join(f'<a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{u}"><span><b>{t}</b><br>{d}</span><span class="p">{pr}</span></a>' for u, t, d, pr in EXTRAS)
+    botao = (f'<a class="comprar gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">'
              f'Quero o guia · {p}<small>PDF de 60 páginas · chega ao teu email logo a seguir</small></a>')
     titulo = "É a norma de cá ou a do Brasil? Guia das instalações elétricas em Portugal"
     desc = ("Guia de 60 páginas para eletricistas que vieram do Brasil: RTIEBT, DL 96/2017, Lei 14/2015, casa de banho, "
@@ -98,7 +106,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <style>{CSS}{CSS_EXTRA}</style>
 <script src="https://gumroad.com/js/gumroad.js" async></script></head><body>
 <div class="topo">📩 Entrega imediata por email · PDF de 60 páginas · Garantia de 30 dias</div>
-<header><div class="in"><a href="./">⚡ Guias de Obra</a><a class="btn" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Comprar · {p}</a></div></header>
+<header><div class="in"><a href="./">⚡ Guias de Obra</a><a class="btn gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Comprar · {p}</a></div></header>
 <main>
 <section class="hero">
 <span class="kicker">Para quem veio do Brasil</span>
@@ -133,7 +141,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 
 <h2>Se quiseres, leva também</h2>
 <div class="extras">
-<a data-gumroad-overlay-checkout="true" href="{PACOTE}"><span><b>Os 2 guias: elétrica + pladur</b><br>Leva também "Paredes e Tetos em Gesso Cartonado" (47 p.). Os dois pelo preço de um.</span><span class="p">14,90 €</span></a>
+<a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{PACOTE}"><span><b>Os 2 guias: elétrica + pladur</b><br>Leva também "Paredes e Tetos em Gesso Cartonado" (47 p.). Os dois pelo preço de um.</span><span class="p">14,90 €</span></a>
 {extras}</div>
 
 <div class="autor"><h2>Quem escreveu</h2>
@@ -154,7 +162,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 
 <p class="aviso">Material de estudo independente, escrito por Lucas Xeres, eletricista. Não é uma publicação oficial nem substitui as RTIEBT publicadas no Diário da República, a legislação em vigor, a formação certificada, o projeto de um técnico habilitado nem as indicações da DGEG e das entidades inspetoras. Os valores foram conferidos no texto oficial em novembro de 2026.</p>
 </main>
-<div class="fixo"><a data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Quero o guia · {p}</a></div>
+<div class="fixo"><a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Quero o guia · {p}</a></div>
 <div id="consent">🍪 Aceitas cookies da Meta só para medirmos os anúncios?<br>
 <button class="sim" onclick="consentir(true)">Aceitar</button><button class="nao" onclick="consentir(false)">Recusar</button></div>
 <footer>© 2026 Lucas Xeres · <a href="./">Artigos grátis</a> · <a href="{AMOSTRA}">Amostra grátis</a> · <a href="recomendar.html">Recomenda e ganha 30 %</a><br><a href="{GRUPO}">Dúvidas de obra? Grupo grátis "Obras em Portugal" no Facebook</a></footer>
