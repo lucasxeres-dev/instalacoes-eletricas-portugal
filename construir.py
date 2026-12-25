@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import calc_obra
+import landing_gesso
 import landing_rtiebt
 import teste_obra
 
@@ -128,6 +129,43 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 
 # (slug, título, descrição curta para a lista e para o Google, corpo HTML)
 ARTIGOS = [
+("resumo-rtiebt",
+ "Resumo das RTIEBT: as regras que mais se usam na obra (com a secção de cada uma)",
+ "O que são as RTIEBT (Portaria 949-A/2006), as 8 partes, e as regras do dia a dia numa tabela: secções dos cabos, diferenciais, terra TT, casa de banho, ensaios, carregadores. Com a secção oficial e o link para cada explicação.",
+ """<h1>Resumo das RTIEBT: as regras que mais se usam na obra</h1>
+<p class="lead">As RTIEBT (Regras Técnicas das Instalações Elétricas de Baixa Tensão) são o equivalente português da NBR 5410. Foram aprovadas pela <b>Portaria n.º 949-A/2006</b>, de 11 de setembro, e a secção dos carregadores de carros elétricos (722) veio depois, pela <b>Portaria n.º 252/2015</b>. Aqui está o essencial numa página, com a secção de cada regra para a ires conferir.</p>
+<div class="caixa"><b class="t">Para quem vem do Brasil</b>Muda quase tudo de nome: o DR é o <b>diferencial</b>, o aterramento é a <b>ligação à terra</b>, o medidor é o <b>contador</b> e o banheiro é a <b>casa de banho</b>. E nas casas a regra é o <b>esquema TT</b>: a terra é feita na tua instalação, com elétrodo próprio.</div>
+<h2>As 8 partes das RTIEBT</h2>
+<div class="tab"><table><tr><th>Parte</th><th>O que tem</th></tr>
+<tr><td><b>1</b></td><td>Generalidades: a que instalações se aplicam e os princípios fundamentais</td></tr>
+<tr><td><b>2</b></td><td>Definições</td></tr>
+<tr><td><b>3</b></td><td>Características gerais das instalações (potências, esquemas de ligação à terra)</td></tr>
+<tr><td><b>4</b></td><td>Proteção para garantir a segurança (choques elétricos, efeitos térmicos, sobreintensidades)</td></tr>
+<tr><td><b>5</b></td><td>Seleção e instalação dos equipamentos (cabos, tubos, aparelhagem, terras)</td></tr>
+<tr><td><b>6</b></td><td>Verificação e manutenção: os ensaios antes de ligar</td></tr>
+<tr><td><b>7</b></td><td>Instalações e locais especiais: casas de banho (701), carregadores (722) e outros</td></tr>
+<tr><td><b>8</b></td><td>Regras complementares: habitações (801.5), estabelecimentos que recebem público (801.2) e outros</td></tr></table></div>
+<h2>As regras do dia a dia</h2>
+<div class="tab"><table><tr><th>Tema</th><th>A regra</th><th>Onde está</th></tr>
+<tr><td>Secções dos cabos</td><td>1,5 mm² na iluminação, 2,5 mm² nas tomadas e 4 mm² no fogão; no máximo 8 pontos por circuito. <a href="seccoes-minimas-cabos-habitacao.html">Ver a tabela</a></td><td><span class="ref">801.5.8</span></td></tr>
+<tr><td>Diferenciais nas casas</td><td>Nas habitações o corte automático é sempre feito por diferenciais. <a href="protecao-diferencial-habitacao-disjuntor-entrada.html">As duas formas de o garantir</a></td><td><span class="ref">801.5.9</span></td></tr>
+<tr><td>Terra no esquema TT</td><td>R<sub>A</sub> × I<sub>a</sub> ≤ 50 V, com o limite de 100 Ω nas habitações. <a href="cores-fios-terra-esquema-tt-portugal.html">A conta explicada</a></td><td><span class="ref">Parte 4</span></td></tr>
+<tr><td>Cores dos fios</td><td>Fase castanha, preta ou cinzenta, neutro azul e terra verde-amarela. <a href="cores-fios-terra-esquema-tt-portugal.html">O código completo</a></td><td><span class="ref">Parte 5</span></td></tr>
+<tr><td>Casa de banho</td><td>Volume 0 IPX7, volume 1 IPX5, volume 2 IPX4, volume 3 IPX1. <a href="casa-de-banho-volumes-ip.html">As medidas de cada volume</a></td><td><span class="ref">701</span></td></tr>
+<tr><td>Ensaios antes de ligar</td><td>Inspeção visual primeiro, depois continuidade e isolamento: 0,5 MΩ a 500 V CC nos circuitos até 500 V. <a href="ensaios-isolamento-continuidade.html">A ordem dos 10 ensaios</a></td><td><span class="ref">61 e 612</span></td></tr>
+<tr><td>Carregador de carro elétrico</td><td>Circuito dedicado e diferencial de 30 mA tipo A por ponto. <a href="carregador-carro-eletrico-casa-condominio.html">Casa e condomínio</a></td><td><span class="ref">722</span></td></tr>
+<tr><td>Cabos dentro do pladur</td><td>Regras próprias para os cabos nos ocos da construção. <a href="cabos-eletricos-dentro-pladur-rtiebt.html">O que se exige</a></td><td><span class="ref">521.9.5</span></td></tr>
+<tr><td>Lojas, restaurantes, escolas</td><td>A categoria sai da lotação, de N ≤ 50 (5.ª) a mais de 1000 pessoas (1.ª). <a href="estabelecimentos-recebendo-publico-categorias-erp.html">As 5 categorias</a></td><td><span class="ref">801.2</span></td></tr>
+<tr><td>Disjuntores e diferenciais</td><td>A curva B, C ou D diz quando o disjuntor dispara; o tipo AC, A, F ou B diz que defeitos o diferencial vê. <a href="disjuntor-curva-b-c-d-diferencial-tipo-ac-a-f-b.html">Qual usar</a></td><td><span class="ref">Parte 5</span></td></tr></table></div>
+<h2>O que não está nas RTIEBT</h2>
+<p>As RTIEBT dizem <b>como</b> se faz a instalação. Quem pode fazer, quando há inspeção e que papéis são precisos está noutras leis:</p>
+<ul><li><b>DL 96/2017</b>: até 6,90 kVA basta a declaração de quem executou; acima disso entra a inspeção por uma EIIEL; acima de 10,35 kVA no imóvel é preciso projeto. <a href="quando-e-preciso-inspecao-projeto.html">A tabela completa</a></li>
+<li><b>Lei 14/2015</b>: quem pode projetar, executar e explorar, e o registo de técnico antes de começar. <a href="registo-tecnico-eletricista-portugal-lei-14-2015.html">Como funciona</a></li>
+<li><b>DL 15/2022</b>: painéis solares e kits de varanda (até 800 W sem injeção está isento). <a href="paineis-solares-casa-comunicacao-previa-upac.html">Isenção, comunicação prévia ou registo</a></li>
+<li><b>DL 93/2025</b>: o direito do condómino a instalar o carregador. <a href="carregador-carro-eletrico-casa-condominio.html">Ver o artigo</a></li></ul>
+<div class="caixa"><b class="t">Tudo isto num guia só</b>O guia "Instalações Elétricas em Portugal" (60 páginas) junta as RTIEBT, o DL 96/2017 e a Lei 14/2015, com a secção de cada regra, o glossário Portugal ↔ Brasil, tabelas de consulta rápida e 20 exercícios. <a href="guia-rtiebt.html">Ver o guia por dentro</a></div>
+<p>O texto oficial das RTIEBT está no <a href="https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2006-70055500">Diário da República</a>. Usa a ortografia antiga ("eléctrica", "protecção"), por isso pesquisa também assim.</p>"""),
+
 ("seccoes-minimas-cabos-habitacao",
  "Secções mínimas dos cabos numa habitação em Portugal (RTIEBT 801.5.8)",
  "1,5 mm² na iluminação, 2,5 mm² nas tomadas e 4 mm² no fogão: a tabela das RTIEBT, o limite de 8 pontos por circuito e a potência mínima por número de compartimentos.",
@@ -641,14 +679,15 @@ def main():
     (DOCS / f"{calc_obra.SLUG}.html").write_text(calc_obra.html(BASE, CSS, CONTADOR, GRUPO), encoding="utf-8")
     # Página de venda para os anúncios pagos (25/12/2026): pagamento da Gumroad por cima da página.
     (DOCS / f"{landing_rtiebt.SLUG}.html").write_text(landing_rtiebt.html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html", f"{BASE}{landing_rtiebt.SLUG}.html"]
+    (DOCS / f"{landing_gesso.SLUG}.html").write_text(landing_gesso.html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento), encoding="utf-8")
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html", f"{BASE}{landing_rtiebt.SLUG}.html", f"{BASE}{landing_gesso.SLUG}.html"]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")  # prova de dono do site para o IndexNow (Bing e outros)
-    print(f"{len(TODOS) + 4} páginas em {DOCS}")
+    print(f"{len(TODOS) + 5} páginas em {DOCS}")
 
 
 if __name__ == "__main__":
