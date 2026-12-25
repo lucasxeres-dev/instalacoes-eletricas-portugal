@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import calc_obra
+import landing_rtiebt
 import teste_obra
 
 BASE = "https://lucasxeres-dev.github.io/instalacoes-eletricas-portugal/"
@@ -638,7 +639,9 @@ def main():
         RECOMENDAR, artigo=False), encoding="utf-8")
     (DOCS / f"{teste_obra.SLUG}.html").write_text(teste_obra.html(BASE, CSS, CONTADOR, GRUPO), encoding="utf-8")
     (DOCS / f"{calc_obra.SLUG}.html").write_text(calc_obra.html(BASE, CSS, CONTADOR, GRUPO), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html"]
+    # Página de venda para os anúncios pagos (25/12/2026): pagamento da Gumroad por cima da página.
+    (DOCS / f"{landing_rtiebt.SLUG}.html").write_text(landing_rtiebt.html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento), encoding="utf-8")
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html", f"{BASE}{landing_rtiebt.SLUG}.html"]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
