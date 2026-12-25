@@ -11,6 +11,12 @@ O Pixel da Meta só carrega depois de a pessoa aceitar (RGPD); sem aceitar, só 
 SLUG = "guia-rtiebt"
 PIXEL = "2159109292146064"
 LOJA = "https://xereslucas.gumroad.com/l/instalacoes-eletricas-portugal"
+# Stripe (MB WAY): link a 9,90 € até 31/12 e a 14,90 € depois. A entrega do PDF é feita pela Gumroad depois do pagamento.
+MBWAY = ("https://buy.stripe.com/eVq14p0wh4Q26Mp64HgYU00", "https://buy.stripe.com/3cIbJ34Mx5U6eeR9gTgYU02")
+
+
+def botao_mbway(url, p):
+    return (f'<a class="mbway" href="{url}">Pagar com <b>MB WAY</b> · {p}<small>também cartão, Apple Pay e Google Pay · escolhe <b>€</b> se perguntar a moeda</small></a>')
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
 CHECKLIST = "https://xereslucas.gumroad.com/l/checklist-inspecao"
@@ -78,6 +84,8 @@ a.gumroad-button{font-family:inherit!important;text-shadow:none!important;backgr
 a.comprar.gumroad-button{display:block!important;text-align:center!important;background:#f2a900!important;color:#071f38!important;font-weight:900!important;font-size:19px!important;padding:16px 18px!important;border-radius:14px!important;box-shadow:0 4px 0 #b97f00!important;border:0!important;width:auto!important;margin:14px 0 6px!important}
 header a.btn.gumroad-button{background:#f2a900!important;color:#071f38!important;padding:8px 14px!important;border-radius:10px!important;font-size:14px!important;font-weight:800!important;box-shadow:none!important;border:0!important}
 .extras a.gumroad-button{display:flex!important;background:#fff!important;color:#1b2330!important;font-weight:400!important;font-size:17px!important;padding:12px 14px!important;border-radius:12px!important;border:0!important;box-shadow:0 1px 3px rgba(13,59,102,.12)!important;text-align:left!important}
+a.mbway{display:block;text-align:center;background:#fff;color:#1b2330;border:2px solid #d60510;border-radius:14px;padding:12px 16px;margin:4px 0 8px;font-size:17px;text-decoration:none}
+a.mbway b{color:#d60510}a.mbway small{display:block;font-size:13px;color:#5a6472;font-weight:400;margin-top:2px}a.mbway small b{color:inherit}
 .fixo a.gumroad-button{display:block!important;background:#f2a900!important;color:#071f38!important;font-weight:900!important;font-size:17px!important;padding:12px!important;border-radius:12px!important;border:0!important;box-shadow:none!important}
 @media(max-width:560px){.hero h1{font-size:27px}.hero-flex{gap:14px}.hero-flex img{width:104px}.hero .lead{font-size:16.5px}.hero .oferta{font-size:14px}.dores{grid-template-columns:1fr}.caps{columns:1}.fixo{display:block}main{padding-bottom:90px}}
 """
@@ -92,7 +100,8 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
     caps = "".join(f"<li>{c}</li>" for c in CAPITULOS)
     extras = "".join(f'<a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{u}"><span><b>{t}</b><br>{d}</span><span class="p">{pr}</span></a>' for u, t, d, pr in EXTRAS)
     botao = (f'<a class="comprar gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">'
-             f'Quero o guia · {p}<small>PDF de 60 páginas · chega ao teu email logo a seguir</small></a>')
+             f'Quero o guia · {p}<small>PDF de 60 páginas · chega ao teu email logo a seguir</small></a>'
+             + botao_mbway(MBWAY[0] if lancamento() else MBWAY[1], p))
     titulo = "É a norma de cá ou a do Brasil? Guia das instalações elétricas em Portugal"
     desc = ("Guia de 60 páginas para eletricistas que vieram do Brasil: RTIEBT, DL 96/2017, Lei 14/2015, casa de banho, "
             "carregadores e autoconsumo, com a secção oficial de cada regra e glossário Portugal ↔ Brasil.")
@@ -153,7 +162,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 
 <h2>Perguntas frequentes</h2>
 <details><summary>Como recebo o guia?</summary>Logo depois do pagamento chega um email com o link para descarregar o PDF. Podes lê-lo no telemóvel, no computador ou imprimi-lo. Não é enviado livro em papel.</details>
-<details><summary>Como posso pagar?</summary>Com cartão de débito ou crédito (no iPhone e no Android também pode aparecer Apple Pay ou Google Pay). O pagamento é feito pela Gumroad, a loja onde o guia está à venda, que já inclui o IVA e manda o recibo para o teu email. A página de pagamento está em inglês: <b>Email address</b> é o teu email, <b>Full name</b> o teu nome e depois os dados do cartão. MB WAY ainda não está disponível.</details>
+<details><summary>Como posso pagar?</summary>Com cartão de débito ou crédito (no iPhone e no Android também pode aparecer Apple Pay ou Google Pay). O pagamento é feito pela Gumroad, a loja onde o guia está à venda, que já inclui o IVA e manda o recibo para o teu email. A página de pagamento está em inglês: <b>Email address</b> é o teu email, <b>Full name</b> o teu nome e depois os dados do cartão. <b>Com MB WAY:</b> carrega em "Pagar com MB WAY", escolhe € se perguntar a moeda e confirma na app. Logo a seguir abre-se a página de entrega: escreves o teu email, carregas em "Get" (aparece 0 €, já está pago) e o PDF chega ao teu email.</details>
 <details><summary>Está em português de Portugal ou do Brasil?</summary>Está escrito em português do Brasil, mas com os termos técnicos tal como aparecem nos documentos oficiais portugueses, e com o glossário PT-PT ↔ PT-BR para não te perderes em obra.</details>
 <details><summary>Serve para quem está a estudar para o curso ou a UFCD?</summary>Serve como apoio: arruma as regras por tema, explica o porquê e traz 20 exercícios com gabarito. Não substitui a formação certificada.</details>
 <details><summary>Serve para fazer o registo na DGEG ou assinar termos?</summary>O guia explica o que diz a Lei 14/2015 sobre quem pode fazer o quê e como funciona o registo. Não dá nenhuma habilitação: isso depende da tua formação e do processo na DGEG.</details>
@@ -171,8 +180,8 @@ function carregarPixel(){{!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=func
 fbq('init','{PIXEL}');fbq('track','PageView');fbq('track','ViewContent',{{content_name:'Instalações Elétricas em Portugal',currency:'EUR',value:{p.split()[0].replace(',', '.')}}});}}
 function consentir(sim){{try{{localStorage.setItem('consent-meta',sim?'1':'0')}}catch(e){{}}document.getElementById('consent').style.display='none';if(sim)carregarPixel();}}
 (function(){{var c=null;try{{c=localStorage.getItem('consent-meta')}}catch(e){{}}if(c==='1')carregarPixel();else if(c===null)document.getElementById('consent').style.display='block';}})();
-document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a||a.href.indexOf('gumroad.com')<0)return;
+document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a||(a.href.indexOf('gumroad.com')<0&&a.href.indexOf('buy.stripe.com')<0))return;
 if(window.fbq)fbq('track','InitiateCheckout',{{content_name:a.innerText.slice(0,60)}});
-if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'compra: {SLUG} -> '+a.pathname,title:a.innerText.slice(0,60),event:true}});}});
+if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'compra: {SLUG} -> '+(a.host.indexOf('stripe')>=0?'mbway':a.pathname),title:a.innerText.slice(0,60),event:true}});}});
 </script>
 {CONTADOR}</body></html>"""

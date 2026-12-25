@@ -7,10 +7,11 @@ Regras: preço verdadeiro com IVA, sem contadores nem avaliações inventadas. O
 o guia junta as regras dos manuais técnicos dos fabricantes com a página de cada valor, não diz que ele é montador.
 O Pixel da Meta só carrega depois de a pessoa aceitar (RGPD).
 """
-from landing_rtiebt import CSS_EXTRA, PIXEL
+from landing_rtiebt import CSS_EXTRA, PIXEL, botao_mbway
 
 SLUG = "guia-pladur"
 LOJA = "https://xereslucas.gumroad.com/l/gesso-cartonado"
+MBWAY = ("https://buy.stripe.com/bJe00lgvffuGc6J0KngYU01", "https://buy.stripe.com/cNifZjdj31DQ1s50KngYU03")
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gesso"
 EXTRAS = [  # produtos pequenos que já existem na loja (preço com IVA)
@@ -44,7 +45,8 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
     caps = "".join(f"<li>{c}</li>" for c in CAPITULOS)
     extras = "".join(f'<a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{u}"><span><b>{t}</b><br>{d}</span><span class="p">{pr}</span></a>' for u, t, d, pr in EXTRAS)
     botao = (f'<a class="comprar gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">'
-             f'Quero o guia · {p}<small>PDF de 47 páginas · chega ao teu email logo a seguir</small></a>')
+             f'Quero o guia · {p}<small>PDF de 47 páginas · chega ao teu email logo a seguir</small></a>'
+             + botao_mbway(MBWAY[0] if lancamento() else MBWAY[1], p))
     titulo = "Montante 48 ou 70? Guia prático do pladur em Portugal"
     desc = ("Guia de 47 páginas sobre paredes, forras e tetos em gesso cartonado: alturas máximas, montagem passo a passo, "
             "casas de banho, juntas Q1 a Q4, cargas, cabos segundo a RTIEBT e preços por m², com a página do manual de cada valor.")
@@ -100,7 +102,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 
 <h2>Perguntas frequentes</h2>
 <details><summary>Como recebo o guia?</summary>Depois de pagares, o PDF chega ao teu email logo a seguir e fica também na tua biblioteca da Gumroad para descarregares quando quiseres.</details>
-<details><summary>Como pago?</summary>Com cartão de débito ou crédito, na página de pagamento da Gumroad, que abre por cima desta. Está em inglês: "Email" é o teu email, "Name on card" o nome no cartão e "Pay" paga. Pode aparecer também Apple Pay ou Google Pay. MB WAY ainda não está disponível.</details>
+<details><summary>Como pago?</summary>Com cartão de débito ou crédito, na página de pagamento da Gumroad, que abre por cima desta. Está em inglês: "Email" é o teu email, "Name on card" o nome no cartão e "Pay" paga. Pode aparecer também Apple Pay ou Google Pay. <b>Com MB WAY:</b> carrega em "Pagar com MB WAY", escolhe € se perguntar a moeda e confirma na app. Logo a seguir abre-se a página de entrega: escreves o teu email, carregas em "Get" (aparece 0 €, já está pago) e o PDF chega ao teu email.</details>
 <details><summary>Serve para quem está a começar?</summary>Sim. Começa no que é uma placa e nos perfis e vai até à montagem, ao acabamento e ao orçamento. Quem já monta usa sobretudo as tabelas e a lista de verificação.</details>
 <details><summary>Serve para outras marcas de placa?</summary>As regras de montagem são muito parecidas entre fabricantes, mas confirma sempre a ficha técnica do sistema que vais montar. O guia diz de que manual saiu cada valor.</details>
 <details><summary>E se não gostar?</summary>Tens 30 dias para pedir o dinheiro de volta: respondes ao email da compra.</details>
@@ -115,8 +117,8 @@ function carregarPixel(){{!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=func
 fbq('init','{PIXEL}');fbq('track','PageView');fbq('track','ViewContent',{{content_name:'Paredes e Tetos em Gesso Cartonado',currency:'EUR',value:{p.split()[0].replace(',', '.')}}});}}
 function consentir(sim){{try{{localStorage.setItem('consent-meta',sim?'1':'0')}}catch(e){{}}document.getElementById('consent').style.display='none';if(sim)carregarPixel();}}
 (function(){{var c=null;try{{c=localStorage.getItem('consent-meta')}}catch(e){{}}if(c==='1')carregarPixel();else if(c===null)document.getElementById('consent').style.display='block';}})();
-document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a||a.href.indexOf('gumroad.com')<0)return;
+document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a||(a.href.indexOf('gumroad.com')<0&&a.href.indexOf('buy.stripe.com')<0))return;
 if(window.fbq)fbq('track','InitiateCheckout',{{content_name:a.innerText.slice(0,60)}});
-if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'compra: {SLUG} -> '+a.pathname,title:a.innerText.slice(0,60),event:true}});}});
+if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'compra: {SLUG} -> '+(a.host.indexOf('stripe')>=0?'mbway':a.pathname),title:a.innerText.slice(0,60),event:true}});}});
 </script>
 {CONTADOR}</body></html>"""
