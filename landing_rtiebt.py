@@ -116,7 +116,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <p class="oferta">{oferta}</p></div></div>
 {botao}
 <a class="gratis" href="{AMOSTRA}">Prefiro ler 3 capítulos grátis primeiro</a>
-<p class="mini">Pagamento seguro com cartão, PayPal, Apple Pay ou Google Pay, aqui mesmo nesta página.</p>
+<p class="mini">Pagamento seguro com cartão de débito ou crédito, pela Gumroad. A página de pagamento está em inglês: só pede <b>email, nome e cartão</b>, e o PDF chega logo ao teu email.</p>
 </section>
 
 <h2>Isto já te aconteceu?</h2>
@@ -153,7 +153,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 
 <h2>Perguntas frequentes</h2>
 <details><summary>Como recebo o guia?</summary>Logo depois do pagamento chega um email com o link para descarregar o PDF. Podes lê-lo no telemóvel, no computador ou imprimi-lo. Não é enviado livro em papel.</details>
-<details><summary>Como posso pagar?</summary>Com cartão de débito ou crédito, PayPal, Apple Pay ou Google Pay. O pagamento é feito pela Gumroad, a loja onde o guia está à venda, e o recibo vai para o teu email. MB WAY ainda não está disponível.</details>
+<details><summary>Como posso pagar?</summary>Com cartão de débito ou crédito (no iPhone e no Android também pode aparecer Apple Pay ou Google Pay). O pagamento é feito pela Gumroad, a loja onde o guia está à venda, que já inclui o IVA e manda o recibo para o teu email. A página de pagamento está em inglês: <b>Email address</b> é o teu email, <b>Full name</b> o teu nome e depois os dados do cartão. MB WAY ainda não está disponível.</details>
 <details><summary>Está em português de Portugal ou do Brasil?</summary>Está escrito em português do Brasil, mas com os termos técnicos tal como aparecem nos documentos oficiais portugueses, e com o glossário PT-PT ↔ PT-BR para não te perderes em obra.</details>
 <details><summary>Serve para quem está a estudar para o curso ou a UFCD?</summary>Serve como apoio: arruma as regras por tema, explica o porquê e traz 20 exercícios com gabarito. Não substitui a formação certificada.</details>
 <details><summary>Serve para fazer o registo na DGEG ou assinar termos?</summary>O guia explica o que diz a Lei 14/2015 sobre quem pode fazer o quê e como funciona o registo. Não dá nenhuma habilitação: isso depende da tua formação e do processo na DGEG.</details>
