@@ -7,7 +7,7 @@ Regras: preço verdadeiro com IVA, sem contadores nem avaliações inventadas. O
 o guia junta as regras dos manuais técnicos dos fabricantes com a página de cada valor, não diz que ele é montador.
 O Pixel da Meta só carrega depois de a pessoa aceitar (RGPD).
 """
-from landing_rtiebt import CSS_EXTRA, PIXEL, botao_mbway
+from landing_rtiebt import CSS_EXTRA, PIXEL, PRAZO, botao_mbway
 
 SLUG = "guia-pladur"
 LOJA = "https://xereslucas.gumroad.com/l/gesso-cartonado"
@@ -68,6 +68,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <div class="hero-flex"><img src="img/gesso-capa.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado, edição 2026/27">
 <div><p class="lead">Um guia de 47 páginas com <b>as medidas que fazem a diferença</b> entre uma parede direita e uma que racha: que montante usar, a que distância, quantas placas, como montar e quanto cobrar. <b>Cada valor traz a página do manual técnico</b> de onde saiu.</p>
 <p class="oferta">{oferta}</p></div></div>
+{PRAZO if lancamento() else ""}
 {botao}
 <a class="gratis" href="{AMOSTRA}">Prefiro ler 3 capítulos grátis primeiro</a>
 <p class="mini">Pagamento seguro com cartão de débito ou crédito, pela Gumroad. A página de pagamento está em inglês: só pede <b>email, nome e cartão</b>, e o PDF chega logo ao teu email.</p>

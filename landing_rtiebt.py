@@ -20,6 +20,15 @@ def botao_mbway(links, lancamento, p):
     return (f'<a class="mbway" href="{url}">Pagar com <b>MB WAY</b> · {pm} <s>{p}</s><span class="desc">−1 €</span>'
             f'<small>1 € mais barato · também cartão, Apple Pay e Google Pay · escolhe <b>€</b> se perguntar a moeda</small></a>')
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
+
+# Contagem até à subida REAL do preço (31/12/2026, 23:59 em Lisboa). Depois disso desaparece sozinha.
+PRAZO = """<div id="prazo" hidden style="margin:14px 0;padding:13px 16px;border-radius:14px;background:#fff4d6;border:2px solid #f2a900;color:#0d3b66;font-size:16px;line-height:1.45">⏳ <b>O preço sobe daqui a <span id="prazo-t"></span>.</b><br>A partir de 1 de janeiro passa de 9,90 € para 14,90 €. Compras hoje e tens na mesma 30 dias para pedir o dinheiro de volta.</div>
+<script>(function(){var f=Date.parse("2026-12-31T23:59:59Z"),e=document.getElementById("prazo"),t=document.getElementById("prazo-t");
+function p(n,a,b){return n+" "+(n===1?a:b)}
+function v(){var r=f-Date.now();if(r<=0){e.hidden=true;return}var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4);
+t.textContent=d?p(d,"dia","dias")+" e "+p(h,"hora","horas"):p(h,"hora","horas")+" e "+p(m,"minuto","minutos");e.hidden=false}
+v();setInterval(v,3e4)})()</script>"""
+
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gratis"
 CHECKLIST = "https://xereslucas.gumroad.com/l/checklist-inspecao"
 EXTRAS = [  # produtos pequenos que já existem na loja (preço com IVA)
@@ -125,6 +134,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <div class="hero-flex"><img src="img/dentro-capa.jpg" alt="Capa do guia Instalações Elétricas em Portugal, edição 2026/27">
 <div><p class="lead">Sou eletricista, vim do Brasil e tive de aprender as regras portuguesas do zero. Juntei <b>tudo o que precisei num guia de 60 páginas</b>, escrito em português do Brasil, com <b>a secção oficial de cada regra</b> e um glossário Portugal ↔ Brasil.</p>
 <p class="oferta">{oferta}</p></div></div>
+{PRAZO if lancamento() else ""}
 {botao}
 <a class="gratis" href="{AMOSTRA}">Prefiro ler 3 capítulos grátis primeiro</a>
 <p class="mini">Pagamento seguro com cartão de débito ou crédito, pela Gumroad. A página de pagamento está em inglês: só pede <b>email, nome e cartão</b>, e o PDF chega logo ao teu email.</p>
