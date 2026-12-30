@@ -13,9 +13,9 @@ OBRA_MB = "https://buy.stripe.com/7sYeVf0whgyKb2Fdx9gYU08"
 
 # (código, capa, título, para quem, produto na Gumroad, links MB WAY, preços MB WAY, preços cartão): (até 31/12, depois)
 GUIAS = [
-    ("eletrica", "livro.jpg", "Instalações Elétricas em Portugal", "Para eletricistas. As regras portuguesas (RTIEBT, DL 96/2017), secções, disjuntores, casas de banho e ensaios, com a secção oficial de cada regra. PDF, 60 páginas.",
+    ("eletrica", "livro-eletrica.jpg", "Instalações Elétricas em Portugal", "Para eletricistas. As regras portuguesas (RTIEBT, DL 96/2017), secções, disjuntores, casas de banho e ensaios, com a secção oficial de cada regra. PDF, 60 páginas.",
      "instalacoes-eletricas-portugal", landing_rtiebt.MBWAY, ("8,90 €", "13,90 €"), ("9,90 €", "14,90 €")),
-    ("pladur", "livro-gesso.jpg", "Paredes e Tetos em Gesso Cartonado", "Para montadores de pladur. Alturas máximas, tetos, juntas, cargas e preços por m², com a página do manual de cada valor. PDF, 47 páginas.",
+    ("pladur", "livro-pladur.jpg", "Paredes e Tetos em Gesso Cartonado", "Para montadores de pladur. Alturas máximas, tetos, juntas, cargas e preços por m², com a página do manual de cada valor. PDF, 47 páginas.",
      "gesso-cartonado", landing_gesso.MBWAY, ("8,90 €", "13,90 €"), ("9,90 €", "14,90 €")),
     ("obra", "livro-obra.jpg", "A Minha Obra Está Bem Feita?", "Para donos de obra. 50 verificações que qualquer pessoa faz antes de pagar. PDF, 18 páginas.",
      "obra-bem-feita", (OBRA_MB, OBRA_MB), ("4,90 €", "4,90 €"), ("4,90 €", "4,90 €")),
@@ -56,7 +56,7 @@ article img{{width:92px;border-radius:7px;box-shadow:0 5px 14px rgba(0,0,0,.24)}
 </style></head><body><main>
 <h1>Os guias, com MB WAY ou cartão</h1>
 <p class="intro">Escolha o guia e o modo de pagar. O PDF chega ao seu email logo a seguir. Preços com IVA e 30 dias para pedir o dinheiro de volta.</p>
-<article class="dois"><div class="capas"><img src="img/livro.jpg" alt=""><img src="img/livro-gesso.jpg" alt=""></div><h2>Os 2 guias juntos</h2><p>Eletricidade e pladur, 107 páginas.</p>{botoes("pacote", "os-2-guias", (pac, pac), ("14,90 €", "14,90 €"), ("14,90 €", "14,90 €"))}</article>
+<article class="dois"><div class="capas"><img src="img/livro-eletrica.jpg" alt=""><img src="img/livro-pladur.jpg" alt=""></div><h2>Os 2 guias juntos</h2><p>Eletricidade e pladur, 107 páginas.</p>{botoes("pacote", "os-2-guias", (pac, pac), ("14,90 €", "14,90 €"), ("14,90 €", "14,90 €"))}</article>
 {cartoes}
 <p class="nota" id="prazo" hidden>Eletricidade e pladur estão ao preço de lançamento até 31 de dezembro. A partir de 1 de janeiro passam a 14,90 € com cartão e 13,90 € com MB WAY.</p>
 <h2>Grátis, para ver antes de comprar</h2>
