@@ -59,6 +59,8 @@ td{padding:9px 12px;border-top:1px solid #e3e9f1;vertical-align:top}
 .cta a{display:inline-block;margin:4px 8px 0 0;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none}
 .cta a.g{background:#f2a900;color:#071f38}
 .cta a.s{background:transparent;color:#fff;border:2px solid #9fb8d3}
+.cta a.m{background:#fff;color:#1b2330;border:2px solid #d60510}
+.cta a.m b{color:#d60510}
 .oferta{background:#fff4d6;border:2px solid #f2a900;border-radius:12px;padding:10px 14px;margin:0 0 12px;color:#071f38;font-size:15px}
 .oferta a{color:#0d3b66;font-weight:800}
 .lista a{display:block;background:#fff;padding:16px 18px;border-radius:12px;margin:12px 0;text-decoration:none;color:#1b2330;box-shadow:0 1px 3px rgba(13,59,102,.12)}
@@ -84,16 +86,22 @@ def oferta(loja):
             f'E os 2 guias juntos por 14,90 €, o preço de um só. <a href="{loja}">Ver o guia</a></p>')
 
 
-def cta(gesso=False):
+def botao_mbway(links, nome):
+    """MB WAY (Stripe) no cartão da página inicial: os mesmos links e preços das páginas de venda (30/12/2026)."""
+    url, pm = (links[0], "8,90 €") if lancamento() else (links[1], "13,90 €")
+    return f'<a class="m" href="{url}" data-goatcounter-click="mbway: index -> {nome}">Pagar com <b>MB WAY</b> · {pm}</a>'
+
+
+def cta(gesso=False, mbway=False):
     if gesso:
         return f"""<div class="cta"><img src="img/livro-gesso.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado">
 <div>{oferta(LOJA2)}<h3>O guia prático do pladur em Portugal (47 páginas)</h3>
 <p>Alturas máximas, montagem de divisórias, forras e tetos, zonas húmidas, cargas, cabos segundo a RTIEBT e preços por m² com um orçamento resolvido. Cada valor com a página do manual técnico.</p>
-<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · {preco()}</a><a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a></div></div>"""
+<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · {preco()}</a>{botao_mbway(landing_gesso.MBWAY, "gesso") if mbway else ""}<a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a></div></div>"""
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
 <div>{oferta(LOJA)}<h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
-<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · {preco()}</a><a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a>
+<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · {preco()}</a>{botao_mbway(landing_rtiebt.MBWAY, "eletrico") if mbway else ""}<a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a>
 <p style="margin:10px 0 0;font-size:15px">🧾 Grátis: <a href="https://xereslucas.gumroad.com/l/checklist-inspecao">checklist da inspeção elétrica</a> (PDF de 2 páginas para levar para a obra).</p></div></div>"""
 
 
@@ -670,7 +678,7 @@ def main():
     (DOCS / "index.html").write_text(pagina(
         "index", "Instalações Elétricas em Portugal: regras explicadas para eletricistas",
         "RTIEBT, DL 96/2017, casas de banho, carregadores de carros elétricos, autoconsumo e paredes de pladur explicados em português do Brasil, com a referência oficial de cada regra.",
-        INDEX.format(lista=lista, cta=cta(), lista_gesso=lista_gesso, cta_gesso=cta(True)), artigo=False), encoding="utf-8")
+        INDEX.format(lista=lista, cta=cta(mbway=True), lista_gesso=lista_gesso, cta_gesso=cta(True, mbway=True)), artigo=False), encoding="utf-8")
     (DOCS / "recomendar.html").write_text(pagina(
         "recomendar", "Recomende os guias e ganhe 30 % de cada venda",
         "Programa de afiliados dos guias Instalações Elétricas em Portugal e Paredes e Tetos em Gesso Cartonado: partilhe o seu link e receba 30 % de cada venda.",
