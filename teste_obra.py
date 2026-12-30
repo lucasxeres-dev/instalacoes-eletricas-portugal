@@ -12,6 +12,7 @@ TITULO = "A sua obra está bem feita? Teste grátis em 5 minutos"
 DESCRICAO = ("20 verificações simples para saber se a sua remodelação está a ser bem feita, sem ser da área. "
              "Marque no telemóvel e envie a lista de problemas ao empreiteiro pelo WhatsApp.")
 G3 = "https://xereslucas.gumroad.com/l/obra-bem-feita"
+G3_MBWAY = "https://buy.stripe.com/7sYeVf0whgyKb2Fdx9gYU08?client_reference_id=site-teste-obra"  # só MB WAY, 4,90 €
 KIT = "https://xereslucas.gumroad.com/l/kit-completo-obra"
 
 AREAS = [
@@ -67,6 +68,7 @@ CSS_EXTRA = """
 .guia{background:#fff;border:3px solid #2f8a83;border-radius:14px;padding:18px;margin:26px 0}
 .guia h3{margin:0 0 6px;color:#0d3b66;font-size:21px}
 .guia a.g{display:inline-block;background:#2f8a83;color:#fff;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin:8px 8px 0 0}
+.guia a.m{display:inline-block;background:#fff;color:#1b2330;border:2px solid #d60510;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;margin:8px 8px 0 0}.guia a.m b{color:#d60510}
 .guia a.k{display:inline-block;color:#0d3b66;font-weight:700;margin-top:8px}
 #rel{width:100%;min-height:150px;border:2px solid #d5deea;border-radius:10px;padding:10px;font:15px/1.5 inherit;margin-top:8px}
 """
@@ -152,7 +154,7 @@ def html(base, css_site, contador, grupo):
 <div class="acoes"><button class="wa" onclick="envia()">Enviar pelo WhatsApp</button><button class="cp" id="cp" onclick="copia()">Copiar a lista</button></div>
 <div class="guia"><h3>Quer as 50 verificações, com as regras e as medidas?</h3>
 <p>O guia <b>"A Minha Obra Está Bem Feita?"</b> (PDF, 18 páginas) tem as 50 verificações por fase da obra, o sinal de alarme de cada uma, as tolerâncias e a regra de onde vem (RTIEBT, Decreto Regulamentar 23/95, manual Gyptec), o kit do dono de obra e o que fazer quando encontra um problema.</p>
-<a class="g" href="{G3}">Ver o guia · 4,90 €</a><a class="k" href="{KIT}">ou os 9 guias e folhas de obra por 29,90 €</a></div>
+<a class="m" href="{G3_MBWAY}" data-goatcounter-click="mbway: teste-obra -> obra">Pagar com <b>MB WAY</b> · 4,90 €</a><a class="g" href="{G3}">Ver o guia · cartão, 4,90 €</a><a class="k" href="{KIT}">ou os 9 guias e folhas de obra por 29,90 €</a></div>
 <p>Ainda vai pedir orçamentos? Veja primeiro <a href="quanto-custa-obra.html"><b>quanto deve custar a sua obra</b></a> (calculadora grátis).</p>
 <h2>Conhece alguém que vai remodelar?</h2>
 <div class="acoes"><button class="wa" onclick="partilha('wa')">Partilhar no WhatsApp</button><button class="fb" onclick="partilha('fb')">Partilhar no Facebook</button></div>

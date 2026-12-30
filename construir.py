@@ -89,22 +89,29 @@ def oferta(loja):
             f'E os 2 guias juntos por 14,90 €, o preço de um só. <a href="{loja}">Ver o guia</a></p>')
 
 
-def botao_mbway(links, nome):
-    """MB WAY (Stripe) no cartão da página inicial: os mesmos links e preços das páginas de venda (30/12/2026)."""
-    url, pm = (links[0], "8,90 €") if lancamento() else (links[1], "13,90 €")
-    return f'<a class="m" href="{url}" data-goatcounter-click="mbway: index -> {nome}">Pagar com <b>MB WAY</b> · {pm}</a>'
+def botao_mbway(links, nome, origem):
+    """MB WAY (Stripe) em todos os cartões de compra: os mesmos links e preços das páginas de venda (pedido do Lucas, 30/12/2026)."""
+    url, pm = landing_rtiebt.preco_mbway(links, lancamento(), origem)
+    return f'<a class="m" href="{url}" data-goatcounter-click="mbway: {origem} -> {nome}">Pagar com <b>MB WAY</b> · {pm}</a>'
 
 
-def cta(gesso=False, mbway=False):
+def pacote(origem):
+    """Os 2 guias, sempre com os dois modos de pagar."""
+    return (f'<p style="margin:12px 0 0;font-size:15px">📚 Os 2 guias juntos, 14,90 €: '
+            f'<a href="{landing_rtiebt.MBWAY_PACOTE}?client_reference_id=site-{origem}-pacote" data-goatcounter-click="mbway: {origem} -> pacote"><b>MB WAY</b></a> ou '
+            f'<a href="{PACOTE}">cartão</a></p>')
+
+
+def cta(gesso=False, origem="index"):
     if gesso:
         return f"""<div class="cta"><img src="img/livro-gesso.jpg" alt="Capa do guia Paredes e Tetos em Gesso Cartonado">
 <div>{oferta(LOJA2)}<h3>O guia prático do pladur em Portugal (47 páginas)</h3>
 <p>Alturas máximas, montagem de divisórias, forras e tetos, zonas húmidas, cargas, cabos segundo a RTIEBT e preços por m² com um orçamento resolvido. Cada valor com a página do manual técnico.</p>
-<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · {preco()}</a>{botao_mbway(landing_gesso.MBWAY, "gesso") if mbway else ""}<a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a></div></div>"""
+<a class="g" href="{AMOSTRA2}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA2}">Ver o guia completo · {preco()}</a>{botao_mbway(landing_gesso.MBWAY, "gesso", origem)}{pacote(origem)}</div></div>"""
     return f"""<div class="cta"><img src="img/livro.jpg" alt="Capa do guia Instalações Elétricas em Portugal">
 <div>{oferta(LOJA)}<h3>Todas as regras num só guia (60 páginas)</h3>
 <p>RTIEBT, DL 96/2017, ensaios, casas de banho, carregadores de carros elétricos, autoconsumo e tabelas para a obra, em português do Brasil, com a referência exata de cada regra.</p>
-<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · {preco()}</a>{botao_mbway(landing_rtiebt.MBWAY, "eletrico") if mbway else ""}<a class="s" href="{PACOTE}">Os 2 guias · 14,90 €</a>
+<a class="g" href="{AMOSTRA}">Baixar 3 capítulos grátis</a><a class="s" href="{LOJA}">Ver o guia completo · {preco()}</a>{botao_mbway(landing_rtiebt.MBWAY, "eletrico", origem)}{pacote(origem)}
 <p style="margin:10px 0 0;font-size:15px">🧾 Grátis: <a href="https://xereslucas.gumroad.com/l/checklist-inspecao">checklist da inspeção elétrica</a> (PDF de 2 páginas para levar para a obra).</p></div></div>"""
 
 
@@ -132,7 +139,7 @@ def pagina(slug, titulo, descricao, corpo, artigo=True):
 <style>{CSS}</style>{ld}</head><body>
 <header><div class="in"><a href="./">⚡ Instalações Elétricas em Portugal</a><a class="btn" href="{AMOSTRA2 if gesso else AMOSTRA}">Amostra grátis</a></div></header>
 <main>{corpo}
-{cta(gesso) if artigo else ''}
+{cta(gesso, slug) if artigo else ''}
 {'<h2>Leia também</h2><div class="lista">' + outros + '</div>' if artigo else ''}
 <p class="aviso">Material de estudo, escrito por {AUTOR}, eletricista. {AVISO_GESSO if gesso else AVISO_ELETRICA}</p>
 </main><footer>© 2026 {AUTOR} · <a href="{LOJA}">Guia de instalações elétricas</a> · <a href="{LOJA2}">Guia do pladur</a> · <a href="{AMOSTRA}">Amostras grátis</a> · <a href="recomendar.html">Recomende os guias e ganhe 30 %</a><br><a href="{GRUPO}">Dúvidas de obra? Entre no grupo grátis do Facebook "Obras em Portugal"</a></footer>{CONTADOR}</body></html>"""
@@ -717,7 +724,7 @@ def main():
     (DOCS / "index.html").write_text(pagina(
         "index", "Instalações Elétricas em Portugal: regras explicadas para eletricistas",
         "RTIEBT, DL 96/2017, casas de banho, carregadores de carros elétricos, autoconsumo e paredes de pladur explicados em português do Brasil, com a referência oficial de cada regra.",
-        INDEX.format(lista=lista, cta=cta(mbway=True), lista_gesso=lista_gesso, cta_gesso=cta(True, mbway=True)), artigo=False), encoding="utf-8")
+        INDEX.format(lista=lista, cta=cta(), lista_gesso=lista_gesso, cta_gesso=cta(True)), artigo=False), encoding="utf-8")
     (DOCS / "recomendar.html").write_text(pagina(
         "recomendar", "Recomende os guias e ganhe 30 % de cada venda",
         "Programa de afiliados dos guias Instalações Elétricas em Portugal e Paredes e Tetos em Gesso Cartonado: partilhe o seu link e receba 30 % de cada venda.",

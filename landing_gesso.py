@@ -7,11 +7,11 @@ Regras: preço verdadeiro com IVA, sem contadores nem avaliações inventadas. O
 o guia junta as regras dos manuais técnicos dos fabricantes com a página de cada valor, não diz que ele é montador.
 O Pixel da Meta só carrega depois de a pessoa aceitar (RGPD).
 """
-from landing_rtiebt import CSS_EXTRA, PIXEL, PRAZO, botao_mbway
+from landing_rtiebt import CSS_EXTRA, MBWAY_PACOTE, PIXEL, PRAZO, botao_mbway, preco_mbway
 
 SLUG = "guia-pladur"
 LOJA = "https://xereslucas.gumroad.com/l/gesso-cartonado"
-MBWAY = ("https://buy.stripe.com/aFacN792N2HUeeReBdgYU06", "https://buy.stripe.com/28E28ta6RgyK2w950DgYU07")
+MBWAY = ("https://buy.stripe.com/bJefZjfrbdmygmZct5gYU0c", "https://buy.stripe.com/dRmdRba6R5U62w9dx9gYU0d")
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
 AMOSTRA = "https://xereslucas.gumroad.com/l/amostra-gesso"
 EXTRAS = [  # produtos pequenos que já existem na loja (preço com IVA)
@@ -46,7 +46,8 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
     extras = "".join(f'<a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{u}"><span><b>{t}</b><br>{d}</span><span class="p">{pr}</span></a>' for u, t, d, pr in EXTRAS)
     botao = (f'<a class="comprar gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">'
              f'Quero o guia · {p}<small>PDF de 47 páginas · chega ao teu email logo a seguir</small></a>'
-             + botao_mbway(MBWAY, lancamento(), p))
+             + botao_mbway(MBWAY, lancamento(), p, SLUG))
+    mb_url, mb_p = preco_mbway(MBWAY, lancamento(), SLUG + "-barra")
     titulo = "Montante 48 ou 70? Guia prático do pladur em Portugal"
     desc = ("Guia de 47 páginas sobre paredes, forras e tetos em gesso cartonado: alturas máximas, montagem passo a passo, "
             "casas de banho, juntas Q1 a Q4, cargas, cabos segundo a RTIEBT e preços por m², com a página do manual de cada valor.")
@@ -94,6 +95,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <h2>Se quiseres, leva também</h2>
 <div class="extras">
 <a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{PACOTE}"><span><b>Os 2 guias: pladur + elétrica</b><br>Leva também "Instalações Elétricas em Portugal" (60 p.). Os dois pelo preço de um.</span><span class="p">14,90 €</span></a>
+<a href="{MBWAY_PACOTE}?client_reference_id=site-{SLUG}-pacote"><span><b>Os 2 guias, com MB WAY</b><br>O mesmo pacote, pago na app MB WAY.</span><span class="p">14,90 €</span></a>
 {extras}</div>
 <div class="autor"><h2>Quem escreveu</h2>
 <p>Chamo-me Lucas. Sou eletricista, vim do Brasil e trabalho em obra em Portugal, onde o pladur está em todo o lado e onde as dúvidas são sempre as mesmas: que montante, que placa, a que distância e quanto cobrar. Juntei as respostas dos manuais técnicos num guia só, com a página de cada valor para poderes ir confirmar.</p>
@@ -109,7 +111,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <details><summary>E se não gostar?</summary>Tens 30 dias para pedir o dinheiro de volta: respondes ao email da compra.</details>
 <p class="aviso">Material de estudo independente, escrito por Lucas Xeres, eletricista. Os valores vêm do manual técnico do fabricante (Gyptec, 3.ª edição) e da RTIEBT, conferidos em dezembro de 2026. Siga sempre a ficha técnica do sistema que vai montar. Pladur® é uma marca registada do respetivo titular; aqui é usado apenas como o nome comum do gesso cartonado.</p>
 </main>
-<div class="fixo"><a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Quero o guia · {p}</a></div>
+<div class="fixo"><a class="mb" href="{mb_url}">MB WAY · {mb_p}</a><a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Cartão · {p}</a></div>
 <div id="consent">🍪 Aceitas cookies da Meta só para medirmos os anúncios?<br>
 <button class="sim" onclick="consentir(true)">Aceitar</button><button class="nao" onclick="consentir(false)">Recusar</button></div>
 <footer>© 2026 Lucas Xeres · <a href="./">Artigos grátis</a> · <a href="{AMOSTRA}">Amostra grátis</a> · <a href="recomendar.html">Recomenda e ganha 30 %</a><br><a href="{GRUPO}">Dúvidas de obra? Grupo grátis "Obras em Portugal" no Facebook</a></footer>

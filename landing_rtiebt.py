@@ -12,13 +12,21 @@ SLUG = "guia-rtiebt"
 PIXEL = "2159109292146064"
 LOJA = "https://xereslucas.gumroad.com/l/instalacoes-eletricas-portugal"
 # Stripe (MB WAY, 1 € mais barato que a Gumroad): link a 8,90 € até 31/12 e a 13,90 € depois. A entrega do PDF é feita pela Gumroad depois do pagamento.
-MBWAY = ("https://buy.stripe.com/8x214p5QBeqCdaN9gTgYU04", "https://buy.stripe.com/bJefZj3It96ic6J2SvgYU05")
+# Desde 30/12/2026 são links SÓ MB WAY: abrem logo em euros. Os antigos (cartão + MB WAY) mostravam reais e escondiam o MB WAY a quem tem o telemóvel em português do Brasil.
+MBWAY = ("https://buy.stripe.com/7sY4gBbaV2HU6Mp8cPgYU0a", "https://buy.stripe.com/3cI00l92N4Q29YBakXgYU0b")
+MBWAY_PACOTE = "https://buy.stripe.com/6oU9AV4Mxdmy5IleBdgYU09"
 
 
-def botao_mbway(links, lancamento, p):
+def preco_mbway(links, lancamento, origem):
+    """Link e preço do MB WAY em vigor; a origem fica escrita na venda da Stripe (client_reference_id)."""
     url, pm = (links[0], "8,90 €") if lancamento else (links[1], "13,90 €")
+    return f"{url}?client_reference_id=site-{origem}", pm
+
+
+def botao_mbway(links, lancamento, p, origem):
+    url, pm = preco_mbway(links, lancamento, origem)
     return (f'<a class="mbway" href="{url}">Pagar com <b>MB WAY</b> · {pm} <s>{p}</s><span class="desc">−1 €</span>'
-            f'<small>1 € mais barato · também cartão, Apple Pay e Google Pay · escolhe <b>€</b> se perguntar a moeda</small></a>')
+            f'<small>1 € mais barato · confirmas na app MB WAY e o PDF chega ao teu email</small></a>')
 PACOTE = "https://xereslucas.gumroad.com/l/os-2-guias"
 
 # Contagem até à subida REAL do preço (31/12/2026, 23:59 em Lisboa). Depois disso desaparece sozinha.
@@ -84,7 +92,7 @@ CSS_EXTRA = """
 details{background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(13,59,102,.12)}
 summary{font-weight:800;color:#0d3b66;cursor:pointer}
 .fixo{position:fixed;left:0;right:0;bottom:0;background:#0d3b66;padding:10px 14px;display:none;z-index:20;box-shadow:0 -4px 14px rgba(0,0,0,.2)}
-.fixo a{display:block;max-width:520px;margin:0 auto;text-align:center;background:#f2a900;color:#071f38;font-weight:900;padding:12px;border-radius:12px;text-decoration:none}
+.fixo a{flex:1;max-width:260px;text-align:center;background:#f2a900;color:#071f38;font-weight:900;padding:12px;border-radius:12px;text-decoration:none}
 #consent{position:fixed;left:10px;right:10px;bottom:74px;max-width:560px;margin:0 auto;background:#fff;color:#1b2330;border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:30;font-size:13px;line-height:1.4;display:none}
 #consent button{font:inherit;font-weight:800;border:0;border-radius:8px;padding:6px 12px;margin:6px 6px 0 0;cursor:pointer}
 #consent .sim{background:#0d3b66;color:#fff}#consent .nao{background:#e6eef7;color:#0d3b66}
@@ -97,8 +105,8 @@ header a.btn.gumroad-button{background:#f2a900!important;color:#071f38!important
 .extras a.gumroad-button{display:flex!important;background:#fff!important;color:#1b2330!important;font-weight:400!important;font-size:17px!important;padding:12px 14px!important;border-radius:12px!important;border:0!important;box-shadow:0 1px 3px rgba(13,59,102,.12)!important;text-align:left!important}
 a.mbway{display:block;text-align:center;background:#fff;color:#1b2330;border:2px solid #d60510;border-radius:14px;padding:12px 16px;margin:4px 0 8px;font-size:17px;text-decoration:none}
 a.mbway b{color:#d60510}a.mbway s{color:#8a929c;font-size:14px;margin-left:4px}a.mbway .desc{display:inline-block;background:#d60510;color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}a.mbway small{display:block;font-size:13px;color:#5a6472;font-weight:400;margin-top:2px}a.mbway small b{color:inherit}
-.fixo a.gumroad-button{display:block!important;background:#f2a900!important;color:#071f38!important;font-weight:900!important;font-size:17px!important;padding:12px!important;border-radius:12px!important;border:0!important;box-shadow:none!important}
-@media(max-width:560px){.hero h1{font-size:27px}.hero-flex{gap:14px}.hero-flex img{width:104px}.hero .lead{font-size:16.5px}.hero .oferta{font-size:14px}.dores{grid-template-columns:1fr}.caps{columns:1}.fixo{display:block}main{padding-bottom:90px}}
+.fixo a.mb{background:#fff;color:#d60510;border:2px solid #d60510;padding:10px;font-size:17px}.fixo a.gumroad-button{display:block!important;margin:0!important;background:#f2a900!important;color:#071f38!important;font-weight:900!important;font-size:17px!important;padding:12px!important;border-radius:12px!important;border:0!important;box-shadow:none!important}
+@media(max-width:560px){.hero h1{font-size:27px}.hero-flex{gap:14px}.hero-flex img{width:104px}.hero .lead{font-size:16.5px}.hero .oferta{font-size:14px}.dores{grid-template-columns:1fr}.caps{columns:1}.fixo{display:flex;gap:10px;justify-content:center}main{padding-bottom:90px}}
 """
 
 
@@ -112,7 +120,8 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
     extras = "".join(f'<a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{u}"><span><b>{t}</b><br>{d}</span><span class="p">{pr}</span></a>' for u, t, d, pr in EXTRAS)
     botao = (f'<a class="comprar gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">'
              f'Quero o guia · {p}<small>PDF de 60 páginas · chega ao teu email logo a seguir</small></a>'
-             + botao_mbway(MBWAY, lancamento(), p))
+             + botao_mbway(MBWAY, lancamento(), p, SLUG))
+    mb_url, mb_p = preco_mbway(MBWAY, lancamento(), SLUG + "-barra")
     titulo = "É a norma de cá ou a do Brasil? Guia das instalações elétricas em Portugal"
     desc = ("Guia de 60 páginas para eletricistas que vieram do Brasil: RTIEBT, DL 96/2017, Lei 14/2015, casa de banho, "
             "carregadores e autoconsumo, com a secção oficial de cada regra e glossário Portugal ↔ Brasil.")
@@ -163,6 +172,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 <h2>Se quiseres, leva também</h2>
 <div class="extras">
 <a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{PACOTE}"><span><b>Os 2 guias: elétrica + pladur</b><br>Leva também "Paredes e Tetos em Gesso Cartonado" (47 p.). Os dois pelo preço de um.</span><span class="p">14,90 €</span></a>
+<a href="{MBWAY_PACOTE}?client_reference_id=site-{SLUG}-pacote"><span><b>Os 2 guias, com MB WAY</b><br>O mesmo pacote, pago na app MB WAY.</span><span class="p">14,90 €</span></a>
 {extras}</div>
 
 <div class="autor"><h2>Quem escreveu</h2>
@@ -183,7 +193,7 @@ def html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento):
 
 <p class="aviso">Material de estudo independente, escrito por Lucas Xeres, eletricista. Não é uma publicação oficial nem substitui as RTIEBT publicadas no Diário da República, a legislação em vigor, a formação certificada, o projeto de um técnico habilitado nem as indicações da DGEG e das entidades inspetoras. Os valores foram conferidos no texto oficial em novembro de 2026.</p>
 </main>
-<div class="fixo"><a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Quero o guia · {p}</a></div>
+<div class="fixo"><a class="mb" href="{mb_url}">MB WAY · {mb_p}</a><a class="gumroad-button" data-gumroad-overlay-checkout="true" href="{LOJA}?wanted=true">Cartão · {p}</a></div>
 <div id="consent">🍪 Aceitas cookies da Meta só para medirmos os anúncios?<br>
 <button class="sim" onclick="consentir(true)">Aceitar</button><button class="nao" onclick="consentir(false)">Recusar</button></div>
 <footer>© 2026 Lucas Xeres · <a href="./">Artigos grátis</a> · <a href="{AMOSTRA}">Amostra grátis</a> · <a href="recomendar.html">Recomenda e ganha 30 %</a><br><a href="{GRUPO}">Dúvidas de obra? Grupo grátis "Obras em Portugal" no Facebook</a></footer>
