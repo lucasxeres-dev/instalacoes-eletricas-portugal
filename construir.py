@@ -200,9 +200,45 @@ ARTIGOS = [
 <tr><td>2 a 6 compartimentos</td><td>6,90 kVA (30 A)</td><td>6,90 kVA (10 A)</td></tr>
 <tr><td>Mais de 6 compartimentos</td><td>10,35 kVA (45 A)</td><td>10,35 kVA (15 A)</td></tr></table></div>
 <p>Fonte: <span class="ref">RTIEBT 801.5.2.2</span>. Se houver recetores trifásicos, a alimentação tem de ser trifásica.</p>
-<div class="caixa erro"><b class="t">Erro comum</b>Usar 2,5 mm² no fogão "porque sempre funcionou". A RTIEBT exige no mínimo 4 mm² no circuito do fogão.</div>
+<div class="caixa erro"><b class="t">Erro comum</b>Usar 2,5 mm² no fogão "porque sempre funcionou". A RTIEBT exige no mínimo 4 mm² no circuito do fogão. <a href="fogao-placa-cabo-disjuntor-tomada.html">Ver a tabela por potência da placa</a>.</div>
 <h2>E as proteções?</h2>
 <p>Nas habitações a proteção contra sobrecargas e curtos-circuitos é feita por <b>disjuntores</b> <span class="ref">801.5.5.1</span>, e o corte automático contra contactos indiretos é feito sempre por <b>diferenciais</b>, qualquer que seja o esquema de terra <span class="ref">801.5.9</span>. Com disjuntor de entrada diferencial, a resistência global de terra tem de ser <b>inferior a 100 Ω</b> <span class="ref">801.5.6.1</span>.</p>"""),
+
+("fogao-placa-cabo-disjuntor-tomada",
+ "Fogão e placa elétrica: que cabo, que disjuntor e que tomada (RTIEBT)",
+ "4 mm² é o mínimo para o fogão, mas uma placa de 7,2 kW dentro de pladur com lã já pede 6 mm². Tabela por potência, disjuntor, tomada ou caixa de ligação e potência contratada, com a secção de cada regra.",
+ """<h1>Fogão e placa elétrica: que cabo, que disjuntor e que tomada</h1>
+<p class="lead">Resposta curta: no mínimo <b>4 mm²</b>, em circuito só para isso, com o disjuntor escolhido pela potência da placa. Numa placa de 7,2 kW, os 4 mm² passam à justa em tubo embebido na alvenaria e já <b>não chegam</b> dentro de uma parede com isolamento térmico: aí são 6 mm².</p>
+<h2>O mínimo não é a conta feita</h2>
+<p>A tabela das habitações manda pôr pelo menos <b>4 mm²</b> no circuito do fogão. A mesma secção diz que os condutores se escolhem pela <b>potência prevista</b>, e os 4 mm² são só o valor abaixo do qual não se pode ir <span class="ref">RTIEBT 801.5.8</span>. As outras secções mínimas estão <a href="seccoes-minimas-cabos-habitacao.html">neste artigo</a>.</p>
+<h2>Tabela: potência, disjuntor e cabo</h2>
+<p>Monofásico a 230 V, cobre com isolamento em PVC, um só circuito no tubo e 30 °C de temperatura ambiente:</p>
+<div class="tab"><table><tr><th>Placa</th><th>Disjuntor</th><th>Alvenaria (B)</th><th>Parede isolada (A)</th></tr>
+<tr><td>4,6 kW (20 A)</td><td>20 A</td><td>4 mm²</td><td>4 mm²</td></tr>
+<tr><td>5,7 kW (25 A)</td><td>25 A</td><td>4 mm²</td><td>4 mm²</td></tr>
+<tr><td>7,2 kW (31 A)</td><td>32 A</td><td>4 mm², sem folga</td><td><b>6 mm²</b></td></tr></table></div>
+<p><b>B</b> é tubo embebido na alvenaria: 4 mm² aguentam 32 A e 6 mm² aguentam 41 A. <b>A</b> é tubo dentro de parede com isolamento térmico, como um pladur com lã: 4 mm² aguentam 26 A e 6 mm² aguentam 34 A <span class="ref">RTIEBT, quadros 52H e 52-C1</span>. A regra por trás da tabela: a corrente do disjuntor não pode ser menor do que a da placa nem maior do que a que o cabo aguenta <span class="ref">433.2</span>.</p>
+<div class="caixa"><b class="t">Dois circuitos no mesmo tubo</b>A corrente admissível desce para 80 % <span class="ref">quadro 52-E1</span>. Os 4 mm² na alvenaria passam de 32 A para 25,6 A e deixam de servir para um disjuntor de 32 A. Os 6 mm² ficam com 32,8 A e ainda servem.</div>
+<h2>Exemplo resolvido: placa de 7,2 kW a 15 m do quadro</h2>
+<ol><li>Corrente: 7200 ÷ 230 = <b>31,3 A</b>. Disjuntor de 32 A.</li>
+<li>Cabo: a cozinha tem parede de pladur com lã, por isso método A. Os 4 mm² só aguentam 26 A. Vai <b>6 mm²</b>.</li>
+<li>Queda de tensão: 2 × 0,0214 × 15 × 31,3 ÷ 6 = 3,3 V, ou seja, <b>1,5 %</b>. O limite é 5 % <span class="ref">525</span>, contado desde a origem da instalação.</li></ol>
+<h2>Tomada ou caixa de ligação?</h2>
+<ul><li>Uma tomada doméstica é de <b>16 A</b>, ou seja, 3,68 kW a 230 V. Uma placa de 7,2 kW não pode ficar numa tomada dessas.</li>
+<li>As tomadas até 16 A têm de ter <b>obturadores</b>. Acima de 16 A, têm de ter <b>tampa</b> e ser só as necessárias <span class="ref">801.5.6.4</span>.</li>
+<li>Sem tomada, a canalização embebida acaba numa <b>caixa de ligações</b>. O eixo da caixa fica pelo menos a 50 mm do pavimento acabado, ou a <b>120 mm</b> quando a corrente é de 32 A ou mais <span class="ref">559.1.1</span>.</li>
+<li>O condutor de proteção vai sempre, ligado à massa do aparelho <span class="ref">801.5.6.2</span>, e o circuito fica protegido por diferencial <span class="ref">801.5.9</span>.</li></ul>
+<h2>E o forno à parte?</h2>
+<p>A tabela da RTIEBT fala em "fogões" e não separa a placa do forno. Na prática: um forno de encastrar que traga ficha de 16 A pode ir a uma tomada em 2,5 mm², de preferência num circuito só dele. A placa segue os 4 mm² ou mais. Se o fabricante pedir uma secção maior, vale a do fabricante.</p>
+<div class="caixa erro"><b class="t">Erro comum</b>Trocar o fogão a gás por uma placa de indução e ligá-la ao circuito das tomadas da cozinha, em 2,5 mm². E, quando o disjuntor começa a disparar, pôr um maior. O disjuntor protege o cabo: com um maior, o cabo aquece dentro da parede sem ninguém dar por isso.</div>
+<h2>A potência contratada chega?</h2>
+<p>Uma placa que chegue aos 7,2 kW já passa, sozinha, dos <b>6,90 kVA</b>. Há placas que deixam limitar a potência máxima; está no manual do aparelho. Se for preciso aumentar a potência da casa acima de 6,90 kVA, entra a inspeção: ver <a href="quando-e-preciso-inspecao-projeto.html">quando é preciso inspeção ou projeto</a>.</p>
+<h2>Para levar para a obra</h2>
+<ul><li>Ver a potência máxima na chapa ou no manual da placa.</li>
+<li>Ver por onde passa o tubo: alvenaria ou parede com isolamento, e quantos circuitos leva.</li>
+<li>Escolher o disjuntor pela corrente da placa e o cabo pelo disjuntor.</li>
+<li>Circuito só para a placa, com nome no quadro.</li></ul>
+<div class="caixa"><b class="t">As outras contas da casa</b>O guia "Instalações Elétricas em Portugal" tem as tabelas de secções, disjuntores e queda de tensão, exercícios resolvidos e a secção da RTIEBT em cada regra. <a href="guia-rtiebt.html">Ver o guia por dentro</a></div>"""),
 
 ("quando-e-preciso-inspecao-projeto",
  "Quando é preciso inspeção, projeto ou só a declaração do eletricista (DL 96/2017)",
