@@ -10,6 +10,7 @@ from pathlib import Path
 import calc_obra
 import landing_gesso
 import landing_rtiebt
+import pagina_guias
 import teste_obra
 
 BASE = "https://lucasxeres-dev.github.io/instalacoes-eletricas-portugal/"
@@ -734,14 +735,15 @@ def main():
     # Página de venda para os anúncios pagos (25/12/2026): pagamento da Gumroad por cima da página.
     (DOCS / f"{landing_rtiebt.SLUG}.html").write_text(landing_rtiebt.html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento), encoding="utf-8")
     (DOCS / f"{landing_gesso.SLUG}.html").write_text(landing_gesso.html(BASE, CSS, CONTADOR, GRUPO, preco, lancamento), encoding="utf-8")
-    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html", f"{BASE}{landing_rtiebt.SLUG}.html", f"{BASE}{landing_gesso.SLUG}.html"]
+    (DOCS / f"{pagina_guias.SLUG}.html").write_text(pagina_guias.html(BASE, CONTADOR, GRUPO), encoding="utf-8")  # link da bio
+    urls = [BASE] + [f"{BASE}{s}.html" for s, *_ in TODOS] + [f"{BASE}recomendar.html", f"{BASE}{teste_obra.SLUG}.html", f"{BASE}{calc_obra.SLUG}.html", f"{BASE}{landing_rtiebt.SLUG}.html", f"{BASE}{landing_gesso.SLUG}.html", f"{BASE}{pagina_guias.SLUG}.html"]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")  # prova de dono do site para o IndexNow (Bing e outros)
-    print(f"{len(TODOS) + 5} páginas em {DOCS}")
+    print(f"{len(TODOS) + 6} páginas em {DOCS}")
 
 
 if __name__ == "__main__":
